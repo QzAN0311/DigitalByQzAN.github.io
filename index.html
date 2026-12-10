@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigitalSheet Studio — บทที่ 3 พีชคณิตบูลีนและลอจิกเกท</title>
+
+  <!-- Thai Academic Fonts: Sarabun (body/print) & Prompt (UI headings) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for crisp LaTeX Boolean & Digital Logic equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-topic="all">
+  <div class="app-shell" id="appShell">
+    <!-- Left Control Sidebar (Hidden in Print / PDF Export) -->
+    <aside class="sidebar no-print" aria-label="แผงควบคุมเอกสารดิจิทัล">
+      <div class="sidebar-brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#digGrad)"/>
+            <path d="M9 12H16C20.5 12 24 14.7 24 18C24 21.3 20.5 24 16 24H9V12Z" stroke="white" stroke-width="2.1" stroke-linejoin="round"/>
+            <circle cx="26.5" cy="18" r="2.2" fill="#0f172a" stroke="white" stroke-width="1.8"/>
+            <path d="M5 15H9M5 21H9M28.8 18H32" stroke="#93C5FD" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="digGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2563EB"/>
+                <stop offset="1" stop-color="#0D9488"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">DigitalSheet Studio</h1>
+          <p class="brand-sub" id="brandSub">Digital Logic • บทที่ 3 พีชคณิตบูลีน</p>
+        </div>
+      </div>
+
+      <div class="sidebar-scroll">
+        <!-- Topic Window Switcher + Pop-out Window Links -->
+        <section class="panel-group">
+          <div class="panel-label">เลือกหน้าต่างหัวข้อ / แยกหน้าต่าง</div>
+          <div class="sidebar-topic-list" id="sidebarTopicList"></div>
+        </section>
+
+        <!-- Quick Mode Presets -->
+        <section class="panel-group">
+          <div class="panel-label">โหมดเอกสารด่วน</div>
+          <div class="preset-grid">
+            <button type="button" class="preset-btn active" data-preset="student" title="สรุป + ตัวอย่าง + โจทย์ + เส้นบรรทัด (ซ่อนเฉลย)">
+              <span class="preset-dot dot-blue"></span>ชุดนักเรียน
+            </button>
+            <button type="button" class="preset-btn" data-preset="teacher" title="สรุป + ตัวอย่าง + โจทย์ + เฉลยละเอียดทุกข้อ">
+              <span class="preset-dot dot-emerald"></span>ชุดเฉลยครู
+            </button>
+            <button type="button" class="preset-btn" data-preset="notes" title="เฉพาะสรุปเนื้อหา ทฤษฎี ตาราง และตัวอย่าง">
+              <span class="preset-dot dot-amber"></span>สรุปเนื้อหา
+            </button>
+          </div>
+        </section>
+
+        <!-- Exercise Set Switcher -->
+        <section class="panel-group">
+          <div class="panel-label">ชุดโจทย์แบบฝึกหัด</div>
+          <div class="segmented-control" id="setSwitcher" role="tablist" aria-label="เลือกชุดแบบฝึกหัด">
+            <button type="button" class="seg-btn active" data-set="original" role="tab" aria-selected="true">ชุดต้นฉบับ PDF</button>
+            <button type="button" class="seg-btn" data-set="practice" role="tab" aria-selected="false">ชุดฝึกฝนเสริม</button>
+          </div>
+          <p class="panel-hint" id="setHintText"></p>
+        </section>
+
+        <!-- Display & PDF Options -->
+        <section class="panel-group">
+          <div class="panel-label">องค์ประกอบในเอกสาร</div>
+          <label class="toggle-row">
+            <span>สรุปเนื้อหา &amp; ตารางทฤษฎี</span>
+            <input type="checkbox" id="optShowNotes" checked />
+            <span class="switch"></span>
+          </label>
+          <label class="toggle-row">
+            <span>สื่อจำลองวงจรโต้ตอบ (SVG)</span>
+            <input type="checkbox" id="optShowSims" checked />
+            <span class="switch"></span>
+          </label>
+          <label class="toggle-row">
+            <span>ตัวอย่างประกอบ &amp; สไลด์</span>
+            <input type="checkbox" id="optShowExamples" checked />
+            <span class="switch"></span>
+          </label>
+          <label class="toggle-row">
+            <span>แสดงโจทย์แบบฝึกหัด</span>
+            <input type="checkbox" id="optShowProblems" checked />
+            <span class="switch"></span>
+          </label>
+          <label class="toggle-row">
+            <span>พื้นที่ว่างสำหรับแสดงวิธีทำ</span>
+            <input type="checkbox" id="optShowLines" checked />
+            <span class="switch"></span>
+          </label>
+          <label class="toggle-row">
+            <span>แสดงเฉลยละเอียด (LaTeX)</span>
+            <input type="checkbox" id="optShowSolutions" />
+            <span class="switch"></span>
+          </label>
+          <label class="toggle-row">
+            <span>ขึ้นหน้าใหม่ทุกหัวข้อ (PDF)</span>
+            <input type="checkbox" id="optPageBreak" />
+            <span class="switch"></span>
+          </label>
+          <label class="toggle-row">
+            <span>ช่องกรอกชื่อ–รหัส–กลุ่มเรียน</span>
+            <input type="checkbox" id="optStudentBar" checked />
+            <span class="switch"></span>
+          </label>
+        </section>
+
+        <!-- Filter topics when viewing All -->
+        <section class="panel-group" id="checklistPanel">
+          <div class="panel-label-row">
+            <span class="panel-label">หัวข้อที่แสดง (โหมดทั้งบท)</span>
+            <div class="mini-actions">
+              <button type="button" class="link-btn" id="btnSelectAll">ทั้งหมด</button>
+              <span>·</span>
+              <button type="button" class="link-btn" id="btnSelectNone">ล้าง</button>
+            </div>
+          </div>
+          <div class="topic-list" id="topicChecklist"></div>
+        </section>
+
+        <!-- Header Customization -->
+        <section class="panel-group">
+          <div class="panel-label">ปรับแต่งหัวเอกสาร</div>
+          <div class="field-stack">
+            <label class="field-item">
+              <span>ชื่อเอกสาร</span>
+              <input type="text" id="inputDocTitle" value="เอกสารประกอบการเรียน Digital Systems & Microprocessor" />
+            </label>
+            <label class="field-item">
+              <span>คำอธิบาย / แหล่งอ้างอิง</span>
+              <input type="text" id="inputDocOrg" value="อ้างอิงบทที่ 3 พีชคณิตบูลีนและลอจิกเกท • สไลด์สอนครั้งที่ 3" />
+            </label>
+            <label class="field-item">
+              <span>หัวข้อเรื่อง</span>
+              <input type="text" id="inputDocSub" value="บทที่ 3: พีชคณิตบูลีนและลอจิกเกท (Boolean Algebra & Logic Gates)" />
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sticky Export Actions -->
+      <div class="sidebar-footer">
+        <button type="button" class="btn-export-primary" id="btnExportPdf">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span id="btnExportLabel">Export เป็น PDF (.pdf)</span>
+        </button>
+        <button type="button" class="btn-export-secondary" id="btnExportFullPdf">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span>Export ทั้งบทที่ 3 (PDF)</span>
+        </button>
+        <div class="server-status ok">● พร้อมพิมพ์ / Save as PDF ขนาด A4</div>
+      </div>
+    </aside>
+
+    <!-- Right Preview Workspace -->
+    <main class="preview-stage">
+      <!-- Top Topic Window Switcher & Toolbar (Hidden in Print) -->
+      <header class="stage-topbar no-print">
+        <div class="topbar-left">
+          <nav class="topic-switcher" id="topTopicSwitcher" aria-label="สลับหน้าต่างหัวข้อ"></nav>
+          <div class="topbar-info">
+            <span class="badge-pill" id="activeModeBadge">ชุดนักเรียน</span>
+            <span class="stats-text" id="docStats">7 ส่วน • ตัวอย่าง &amp; แบบฝึกหัด</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="mini-pill-btn qj-top-btn" id="btnTopQuickJump" aria-expanded="false" aria-controls="quickJumpPopup" title="เปิดแถบ Pop-up เลือกเรื่องเพื่อเลื่อนไปหาอย่างรวดเร็ว (Ctrl+K)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="8" y1="6" x2="21" y2="6"/>
+              <line x1="8" y1="12" x2="21" y2="12"/>
+              <line x1="8" y1="18" x2="21" y2="18"/>
+              <line x1="3" y1="6" x2="3.01" y2="6"/>
+              <line x1="3" y1="12" x2="3.01" y2="12"/>
+              <line x1="3" y1="18" x2="3.01" y2="18"/>
+            </svg>
+            <span>เลือกเรื่องด่วน (Ctrl+K)</span>
+          </button>
+          <button type="button" class="mini-pill-btn" id="btnQuickToggleSol">
+            <span id="quickSolText">เปิดดูเฉลย</span>
+          </button>
+          <button type="button" class="mini-pill-btn primary" id="btnTopExport">Export PDF</button>
+        </div>
+      </header>
+
+      <!-- Printable A4 Document Sheet -->
+      <div class="sheet-viewport">
+        <article class="a4-sheet" id="worksheetRoot"></article>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Quick-Jump Topic Popup Widget (Hidden in Print) -->
+  <div class="quick-jump-widget no-print" id="quickJumpWidget">
+    <section class="quick-jump-popup" id="quickJumpPopup" role="dialog" aria-label="เลือกเรื่องเพื่อเลื่อนไปหาอย่างรวดเร็ว" aria-hidden="true">
+      <div class="qj-header">
+        <div class="qj-header-top">
+          <div>
+            <div class="qj-title">แถบเลือกเรื่องด่วน (Quick Jump)</div>
+            <div class="qj-sub">คลิกหัวข้อย่อย ตัวอย่าง หรือข้อแบบฝึกหัด เพื่อสลับหน้าต่างและเลื่อนไปหาทันที</div>
+          </div>
+          <button type="button" class="qj-close-btn" id="btnCloseQuickJump" aria-label="ปิดแถบเลือกเรื่อง">✕</button>
+        </div>
+        <div class="qj-topic-tabs" id="qjTopicTabs" role="tablist" aria-label="เลือกหัวข้อในป๊อปอัป"></div>
+      </div>
+
+      <div class="qj-search-wrap">
+        <svg class="qj-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="search" id="quickJumpSearch" class="qj-search-input" placeholder="ค้นหา เช่น DeMorgan, Minterm, 74LS00, Parity, 3.8..." autocomplete="off" />
+      </div>
+
+      <div class="qj-list" id="quickJumpList" role="list"></div>
+
+      <div class="qj-footer">
+        <button type="button" class="qj-footer-btn" id="btnScrollTop">↑ เลื่อนขึ้นบนสุด</button>
+        <a class="qj-footer-link" id="quickJumpPopoutLink" href="?topic=all" target="_blank" rel="noopener">เปิดหัวข้อนี้ในหน้าต่างใหม่ ↗</a>
+      </div>
+    </section>
+
+    <button type="button" class="quick-jump-fab" id="btnQuickJumpFab" aria-expanded="false" aria-controls="quickJumpPopup" title="เปิดเมนูเลือกเรื่องด่วน (Ctrl+K)">
+      <svg class="qj-fab-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
+      <span class="qj-fab-label">เลือกเรื่อง</span>
+      <span class="qj-fab-code" id="quickJumpCurrentCode">3.1</span>
+      <svg class="qj-fab-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Data & App Scripts -->
+  <script src="data/svg-diagrams.js"></script>
+  <script src="data/topics-part1.js"></script>
+  <script src="data/topics-part2.js"></script>
+  <script src="data/exercises-original.js"></script>
+  <script src="data/exercises-practice.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
