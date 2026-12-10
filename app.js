@@ -50,7 +50,7 @@
     timingA: [0, 1, 1, 0, 1, 0, 1, 0],
     timingB: [0, 0, 1, 1, 1, 0, 0, 1],
     mintermOutputs: [0, 1, 0, 0, 1, 1, 1, 1], // defaults to F = x + y'z
-    ctrlBits: [1, 0, 1, 1],
+    ctrlBits: [0, 1, 0, 1], // Textbook Fig. 3.20
     ctrlX: 1,
     parityBits: [1, 0, 0, 0, 0, 0, 1] // ASCII 'A'
   };
@@ -80,14 +80,9 @@
     return CHAPTER.topics.filter((t) => state.selectedTopics.includes(t.id));
   }
 
-  function buildAnswerLines(count) {
-    if (!state.showLines || state.showSolutions || !count) return "";
-    let html = '<div class="answer-lines">';
-    for (let i = 0; i < count; i++) {
-      html += '<div class="answer-line"></div>';
-    }
-    html += "</div>";
-    return html;
+  function buildWorkSpace(heightMm) {
+    if (!state.showLines || state.showSolutions || !heightMm) return "";
+    return `<div class="work-space-box" style="min-height:${heightMm}mm;" aria-label="พื้นที่ว่างสำหรับทดและแสดงวิธีทำ"><span class="work-space-label">พื้นที่ทดและแสดงวิธีทำ</span></div>`;
   }
 
   // Hydrate URL query parameters
@@ -98,10 +93,7 @@
       state.activeTopicWindow = reqTopic;
       quickJumpFilterTopic = reqTopic;
     }
-    const reqSet = params.get("set");
-    if (reqSet && CHAPTER.sets[reqSet]) {
-      state.activeSet = reqSet;
-    }
+    state.activeSet = "original";
     const preset = params.get("preset");
     if (preset) applyPreset(preset, { skipRender: true });
     return params.get("sub") || "";
@@ -110,7 +102,7 @@
   function syncUrlQuery(pushHistory = false) {
     const url = new URL(window.location.href);
     url.searchParams.set("topic", state.activeTopicWindow);
-    url.searchParams.set("set", state.activeSet);
+    url.searchParams.delete("set");
     const strUrl = url.toString();
     if (pushHistory) {
       history.pushState({ topic: state.activeTopicWindow }, "", strUrl);
@@ -461,7 +453,7 @@
 
     const solHtml = isExpanded
       ? `<div class="solution-box"><span class="sol-tag">วิธีทำและคำตอบ</span><div>${ex.solution}</div></div>`
-      : buildAnswerLines(ex.lines || 2);
+      : buildWorkSpace(ex.workSpaceMm || 80);
 
     return `
       <div class="example-card" id="${ex.id}">
@@ -494,13 +486,13 @@
         .map((sub) => {
           const solBlock = isExpanded
             ? `<div class="solution-box"><span class="sol-tag">เฉลย</span><div>${sub.solution}</div></div>`
-            : buildAnswerLines(sub.lines || 2);
+            : buildWorkSpace(sub.workSpaceMm || 75);
           return `<div class="sub-calc-item"><div>${sub.label}</div>${solBlock}</div>`;
         })
         .join("");
 
       return `
-        <div class="problem-card" id="${p.id}">
+        <div class="problem-card has-subitems" id="${p.id}">
           <div class="example-head">
             <div class="problem-prompt"><span class="problem-num">${p.num}.</span><div>${badgeHtml}${p.prompt}</div></div>
             ${toggleBtn}
@@ -515,7 +507,7 @@
       const choicesHtml = p.choices.map((c) => `<div>${c}</div>`).join("");
       const solBlock = isExpanded
         ? `<div class="solution-box"><span class="sol-tag">เฉลยและวิธีทำ</span><div>${p.solution}</div></div>`
-        : buildAnswerLines(p.lines || 2);
+        : buildWorkSpace(p.workSpaceMm || 75);
       return `
         <div class="problem-card" id="${p.id}">
           <div class="example-head">
@@ -530,7 +522,7 @@
 
     const solBlock = isExpanded
       ? `<div class="solution-box"><span class="sol-tag">เฉลยและวิธีทำ</span><div>${p.solution}</div></div>`
-      : buildAnswerLines(p.lines || 3);
+      : buildWorkSpace(p.workSpaceMm || 110);
 
     return `
       <div class="problem-card" id="${p.id}">
@@ -736,16 +728,6 @@
     const brandSub = document.getElementById("brandSub");
     if (brandSub) brandSub.textContent = `บทที่ 3 • ${opt.full}`;
 
-    const setObj = CHAPTER.sets[state.activeSet];
-    const setHint = document.getElementById("setHintText");
-    if (setHint && setObj) setHint.textContent = setObj.hint;
-
-    document.querySelectorAll("#setSwitcher .seg-btn").forEach((btn) => {
-      const isAct = btn.dataset.set === state.activeSet;
-      btn.classList.toggle("active", isAct);
-      btn.setAttribute("aria-selected", String(isAct));
-    });
-
     const mapCheck = {
       optShowNotes: "showNotes",
       optShowSims: "showSims",
@@ -855,6 +837,7 @@
     const items = [];
     topicsToIndex.forEach((topic) => {
       items.push({
+        kind: "section",
         topicId: topic.id,
         anchorId: `sec-${topic.id}`,
         code: topic.code,
@@ -866,6 +849,7 @@
 
       (topic.subtopics || []).forEach((st) => {
         items.push({
+          kind: "subtopic",
           topicId: topic.id,
           anchorId: st.id,
           code: st.code,
@@ -878,6 +862,7 @@
 
       (topic.examples || []).forEach((ex) => {
         items.push({
+          kind: "example",
           topicId: topic.id,
           anchorId: ex.id,
           code: ex.badge.replace("ตัวอย่างที่ ", "ตย.").replace("ตัวอย่างเสริม ", "เสริม"),
@@ -891,13 +876,14 @@
       const probs = (activeSetObj.sections && activeSetObj.sections[topic.id]) || [];
       probs.forEach((p) => {
         items.push({
+          kind: "problem",
           topicId: topic.id,
           anchorId: p.id,
           code: `ข้อ ${p.num}`,
-          title: p.badge || `แบบฝึกหัดข้อ ${p.num}`,
-          sub: topic.isExerciseSection ? "แบบฝึกหัดท้ายบทที่ 3" : `โจทย์หัวข้อ ${topic.code}`,
+          title: p.qjTitle || p.badge || `แบบฝึกหัดข้อ ${p.num}`,
+          sub: topic.isExerciseSection ? "แบบฝึกหัดท้ายบทที่ 3" : `โจทย์จากสไลด์ • หัวข้อ ${topic.code}`,
           group: topic.shortTitle,
-          keywords: `${p.num} ${p.badge || ""} ${p.id}`
+          keywords: `${p.num} ${p.badge || ""} ${p.qjTitle || ""} ${p.keywords || ""} ${p.id}`
         });
       });
     });
@@ -930,7 +916,7 @@
         const isCurrent = it.anchorId === `sec-${activeScrollSectionId}`;
         return `
           ${groupHeader}
-          <button type="button" class="qj-item${isCurrent ? " active" : ""}" data-qj-topic="${it.topicId}" data-qj-anchor="${it.anchorId}" role="listitem">
+          <button type="button" class="qj-item${isCurrent ? " active" : ""}" data-qj-topic="${it.topicId}" data-qj-anchor="${it.anchorId}" data-qj-kind="${it.kind}" role="listitem">
             <span class="qj-item-code">${escapeHtml(it.code)}</span>
             <span class="qj-item-body">
               <div class="qj-item-title">${escapeHtml(it.title)}</div>
@@ -943,12 +929,15 @@
 
     listEl.querySelectorAll(".qj-item").forEach((btn) => {
       btn.addEventListener("click", () => {
-        jumpToAnchor(btn.dataset.qjTopic, btn.dataset.qjAnchor, { closePopup: true });
+        jumpToAnchor(btn.dataset.qjTopic, btn.dataset.qjAnchor, {
+          closePopup: true,
+          kind: btn.dataset.qjKind
+        });
       });
     });
   }
 
-  function jumpToAnchor(topicId, anchorId, { closePopup = true } = {}) {
+  function jumpToAnchor(topicId, anchorId, { closePopup = true, kind = "" } = {}) {
     let switched = false;
     // If currently looking at a different single topic window, switch to the target topic window
     if (state.activeTopicWindow !== "all" && state.activeTopicWindow !== topicId) {
@@ -961,10 +950,18 @@
       switched = true;
     }
 
+    const isProblem =
+      kind === "problem" ||
+      anchorId.includes("-q") ||
+      anchorId.startsWith("slide-ex-");
+    const isExample =
+      kind === "example" ||
+      (!isProblem && anchorId.startsWith("ex") && anchorId !== "sec-ex3");
+
     // Ensure the section containing target is visible if user turned off notes/examples/problems
-    if (anchorId.startsWith("ex") && anchorId !== "sec-ex3" && !anchorId.startsWith("ex3-q")) {
+    if (isExample) {
       if (!state.showExamples) { state.showExamples = true; switched = true; }
-    } else if (anchorId.includes("-q") || anchorId.startsWith("orig-") || anchorId.startsWith("prac-")) {
+    } else if (isProblem) {
       if (!state.showProblems) { state.showProblems = true; switched = true; }
     } else if (!state.showNotes && !anchorId.startsWith("sec-")) {
       state.showNotes = true;
@@ -1133,15 +1130,6 @@
 
     document.querySelectorAll(".preset-btn").forEach((btn) => {
       btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
-    });
-
-    document.querySelectorAll("#setSwitcher .seg-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.activeSet = btn.dataset.set;
-        syncUrlQuery(false);
-        syncControlsUI();
-        renderWorksheet();
-      });
     });
 
     const toggleBindings = [

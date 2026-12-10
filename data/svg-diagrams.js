@@ -756,6 +756,64 @@
     return wrapSvg(475, 160, b);
   })();
 
+  S.slide_xor_5nand = (() => {
+    let b = "";
+    b += txt(230, 16, "โจทย์สไลด์ p.93 (Exercises 3.1): วงจร XOR ด้วย NAND Gate 5 ตัว", { anchor: "middle", size: 11.5, fill: NS.accent });
+    // Inputs A, B
+    b += txt(12, 42, "A") + wire("M26,38 L52,38 M52,31 L52,45 M52,31 L64,31 M52,45 L64,45") + dot(52, 38) + drawGate("NAND", 64, 38);
+    b += dot(38, 38) + wire("M38,38 L38,128 L142,128");
+    b += txt(12, 92, "B") + wire("M26,88 L52,88 M52,81 L52,95 M52,81 L64,81 M52,95 L64,95") + dot(52, 88) + drawGate("NAND", 64, 88);
+    b += dot(44, 88) + wire("M44,88 L44,56 L142,56");
+    // NAND top: (A'B)'
+    b += wire("M113,38 L142,38") + drawGate("NAND", 142, 47) + wire("M191,47 L218,47 L218,74 L234,74");
+    b += txt(198, 38, "(A'B)'", { size: 10, fill: NS.muted });
+    // NAND bot: (AB')'
+    b += wire("M113,88 L128,88 L128,112 L142,112") + drawGate("NAND", 142, 120) + wire("M191,120 L218,120 L218,92 L234,92");
+    b += txt(198, 134, "(AB')'", { size: 10, fill: NS.muted });
+    // Final NAND
+    b += drawGate("NAND", 234, 83) + wire("M283,83 L318,83") + txt(324, 87, "Y = A'B + AB' = A ⊕ B", { fill: NS.accent });
+    return wrapSvg(465, 152, b);
+  })();
+
+  S.slide_ex32_nand = (() => {
+    let b = "";
+    b += txt(210, 16, "แบบ NAND ล้วน (4 ตัว): F = x'z + xy = ((x'z)'(xy)')'", { anchor: "middle", size: 11.5, fill: NS.accent });
+    b += txt(12, 42, "x") + wire("M24,38 L50,38 M50,31 L50,45 M50,31 L62,31 M50,45 L62,45") + dot(50, 38) + drawGate("NAND", 62, 38);
+    b += dot(36, 38) + wire("M36,38 L36,112 L134,112");
+    b += txt(12, 74, "z") + wire("M24,70 L120,70 L120,56 L134,56");
+    b += wire("M111,38 L134,38") + drawGate("NAND", 134, 47) + wire("M183,47 L210,47 L210,74 L226,74");
+    b += txt(188, 38, "(x'z)'", { size: 10, fill: NS.muted });
+    b += txt(12, 132, "y") + wire("M24,128 L134,128");
+    b += drawGate("NAND", 134, 120) + wire("M183,120 L210,120 L210,92 L226,92");
+    b += txt(188, 134, "(xy)'", { size: 10, fill: NS.muted });
+    b += drawGate("NAND", 226, 83) + wire("M275,83 L312,83") + txt(318, 87, "F = x'z + xy", { fill: NS.accent });
+    return wrapSvg(420, 150, b);
+  })();
+
+  S.slide_ex32_nor = (() => {
+    let b = "";
+    b += txt(245, 16, "แบบ NOR ล้วน (7 ตัว): F = (x+z')' + (x'+y')'", { anchor: "middle", size: 11.5, fill: NS.teal });
+    // x direct + x' inverter
+    b += txt(12, 42, "x") + wire("M24,38 L132,38");
+    b += dot(36, 38) + wire("M36,38 L36,80 L50,80 M50,73 L50,87 M50,73 L62,73 M50,87 L62,87") + dot(50, 80) + drawGate("NOR", 58, 80);
+    // z' inverter
+    b += txt(12, 122, "z") + wire("M24,118 L50,118 M50,111 L50,125 M50,111 L62,111 M50,125 L62,125") + dot(50, 118) + drawGate("NOR", 58, 118);
+    // y' inverter
+    b += txt(12, 164, "y") + wire("M24,160 L50,160 M50,153 L50,167 M50,153 L62,153 M50,167 L62,167") + dot(50, 160) + drawGate("NOR", 58, 160);
+    // Top NOR: (x + z')' = x'z
+    b += wire("M110,118 L122,118 L122,54 L132,54");
+    b += drawGate("NOR", 128, 46) + wire("M180,46 L208,46 L208,82 L224,82");
+    b += txt(185, 36, "x'z", { size: 10.5, fill: NS.muted });
+    // Bot NOR: (x' + y')' = xy
+    b += wire("M110,80 L118,80 L118,136 L132,136 M110,160 L122,160 L122,152 L132,152");
+    b += drawGate("NOR", 128, 144) + wire("M180,144 L208,144 L208,100 L224,100");
+    b += txt(185, 158, "xy", { size: 10.5, fill: NS.muted });
+    // Output OR via 2 NORs
+    b += drawGate("NOR", 220, 91) + wire("M272,91 L292,91 M292,83 L292,99 M292,83 L304,83 M292,99 L304,99") + dot(292, 91);
+    b += drawGate("NOR", 300, 91) + wire("M352,91 L384,91") + txt(388, 95, "F = x'z + xy", { fill: NS.teal });
+    return wrapSvg(490, 182, b);
+  })();
+
   // ---- Topic 3.6 SVGs ----
   S.fig315_non_assoc = (() => {
     let b = "";
@@ -862,48 +920,108 @@
     return wrapSvg(652, 152, b);
   })();
 
+  S.ex37_1 = (() => {
+    let b = "";
+    b += txt(155, 16, "3.7.1) BC' + AB + ACD (ไม่ลดรูป)", { anchor: "middle", size: 11.5, fill: NS.accent });
+    b += txt(12, 42, "B") + wire("M26,38 L104,38");
+    b += txt(12, 66, "C") + wire("M26,62 L44,62") + drawGate("NOT", 44, 62) + wire("M78,62 L104,62");
+    b += dot(34, 62) + wire("M34,62 L34,126 L104,126");
+    b += txt(90, 56, "C'", { size: 10, fill: NS.rose });
+    b += drawGate("AND", 104, 50) + wire("M145,50 L176,50 L176,78 L192,78");
+    b += txt(12, 86, "A") + wire("M26,82 L104,82");
+    b += dot(38, 38) + wire("M38,38 L38,98 L104,98");
+    b += drawGate("AND", 104, 90) + wire("M145,90 L192,90");
+    b += dot(42, 82) + wire("M42,82 L42,114 L104,114");
+    b += txt(12, 142, "D") + wire("M26,138 L104,138");
+    b += drawGate("AND", 104, 126) + wire("M145,126 L176,126 L176,102 L192,102");
+    b += drawGate("OR", 188, 90) + wire("M232,90 L268,90") + txt(274, 94, "F = BC' + AB + ACD", { fill: NS.accent });
+    return wrapSvg(410, 156, b);
+  })();
+
+  S.ex37_2 = (() => {
+    let b = "";
+    b += txt(165, 16, "3.7.2) (A + B)(C + D)(A' + B + D) (ไม่ลดรูป)", { anchor: "middle", size: 11.5, fill: NS.accent });
+    b += txt(12, 42, "A") + wire("M26,38 L104,38");
+    b += dot(34, 38) + wire("M34,38 L34,118 L48,118") + drawGate("NOT", 48, 118) + wire("M82,118 L104,118");
+    b += txt(92, 112, "A'", { size: 10, fill: NS.rose });
+    b += txt(12, 58, "B") + wire("M26,54 L104,54");
+    b += dot(40, 54) + wire("M40,54 L40,130 L104,130");
+    b += drawGate("OR", 100, 46) + wire("M144,46 L176,46 L176,78 L190,78");
+    b += txt(12, 82, "C") + wire("M26,78 L104,78");
+    b += txt(12, 98, "D") + wire("M26,94 L104,94");
+    b += dot(44, 94) + wire("M44,94 L44,142 L104,142");
+    b += drawGate("OR", 100, 86) + wire("M144,86 L190,86");
+    b += drawGate("OR", 100, 130) + wire("M144,130 L176,130 L176,98 L190,98");
+    b += drawGate("AND", 190, 88) + wire("M231,88 L266,88") + txt(272, 92, "F = (A+B)(C+D)(A'+B+D)", { fill: NS.accent });
+    return wrapSvg(445, 158, b);
+  })();
+
+  S.ex37_3 = (() => {
+    let b = "";
+    b += txt(190, 16, "3.7.3) (AB + A'B')(CD' + C'D) (ไม่ลดรูป)", { anchor: "middle", size: 11.5, fill: NS.accent });
+    b += txt(10, 42, "A, B") + wire("M34,38 L100,38");
+    b += txt(10, 66, "A', B'") + wire("M38,62 L100,62");
+    b += drawGate("AND", 100, 38) + wire("M141,38 L164,38 L164,46 L176,46");
+    b += drawGate("AND", 100, 66) + wire("M141,66 L164,66 L164,58 L176,58");
+    b += drawGate("OR", 172, 52) + wire("M216,52 L242,52 L242,78 L256,78");
+    b += txt(146, 33, "AB", { size: 9.5, fill: NS.muted });
+    b += txt(146, 78, "A'B'", { size: 9.5, fill: NS.muted });
+
+    b += txt(10, 108, "C, D'") + wire("M38,104 L100,104");
+    b += txt(10, 134, "C', D") + wire("M38,130 L100,130");
+    b += drawGate("AND", 100, 104) + wire("M141,104 L164,104 L164,112 L176,112");
+    b += drawGate("AND", 100, 130) + wire("M141,130 L164,130 L164,124 L176,124");
+    b += drawGate("OR", 172, 118) + wire("M216,118 L242,118 L242,92 L256,92");
+    b += txt(146, 98, "CD'", { size: 9.5, fill: NS.muted });
+    b += txt(146, 144, "C'D", { size: 9.5, fill: NS.muted });
+
+    b += drawGate("AND", 256, 85) + wire("M297,85 L326,85") + txt(332, 89, "F = (AB+A'B')(CD'+C'D)", { fill: NS.accent });
+    return wrapSvg(500, 158, b);
+  })();
+
   S.ex38_latch = (() => {
     let b = "";
-    b += txt(240, 16, "แบบฝึกหัด 3.8: วงจร Bistable SR Latch (Active-LOW ด้วย NAND 4011B)", { anchor: "middle", size: 12, fill: NS.accent });
-    // +5V rail
-    b += wire("M40,34 L420,34", { stroke: NS.rose, sw: 2 }) + txt(24, 38, "+5V", { fill: NS.rose, size: 11 });
+    b += txt(245, 16, "แบบฝึกหัด 3.8: วงจร Bistable SR Latch (แหล่งจ่าย 9V, NAND IC 4011B)", { anchor: "middle", size: 12, fill: NS.accent });
+    // 9V rail
+    b += wire("M40,34 L420,34", { stroke: NS.rose, sw: 2 }) + txt(26, 38, "9V", { fill: NS.rose, size: 11.5, weight: 700 });
     // Pull-up R1 (SW1 Set)
-    b += wire("M80,34 L80,48") + `<rect x="74" y="48" width="12" height="24" fill="#fff" stroke="#334155" stroke-width="1.5"/>` + txt(64, 64, "100kΩ", { anchor: "end", size: 9.5, fill: NS.muted });
+    b += wire("M80,34 L80,48") + `<rect x="74" y="48" width="12" height="24" fill="#fff" stroke="#334155" stroke-width="1.5"/>` + txt(64, 62, "R1 100K", { anchor: "end", size: 9.5, fill: NS.muted });
     b += wire("M80,72 L80,104") + dot(80, 90) + wire("M80,90 L166,90");
     b += `<circle cx="80" cy="108" r="3" fill="#fff" stroke="#1e293b"/>` + `<circle cx="80" cy="126" r="3" fill="#fff" stroke="#1e293b"/>` + wire("M72,108 L72,126", { stroke: NS.accent, sw: 2 });
-    b += txt(58, 120, "SW1 (Set)", { anchor: "end", size: 10, fill: NS.accent });
+    b += txt(62, 120, "Set SW1", { anchor: "end", size: 10, fill: NS.accent });
     b += wire("M80,129 L80,142");
 
     // Pull-up R2 (SW2 Reset)
-    b += wire("M124,34 L124,142") + `<rect x="118" y="48" width="12" height="24" fill="#fff" stroke="#334155" stroke-width="1.5"/>` + txt(138, 64, "100kΩ", { size: 9.5, fill: NS.muted });
-    b += wire("M124,142 L124,166") + dot(124, 166) + wire("M124,166 L166,166");
+    b += wire("M124,34 L124,48") + `<rect x="118" y="48" width="12" height="24" fill="#fff" stroke="#334155" stroke-width="1.5"/>` + txt(138, 62, "R2 100K", { size: 9.5, fill: NS.muted });
+    b += wire("M124,72 L124,166") + dot(124, 166) + wire("M124,166 L166,166");
     b += `<circle cx="124" cy="182" r="3" fill="#fff" stroke="#1e293b"/>` + `<circle cx="124" cy="200" r="3" fill="#fff" stroke="#1e293b"/>` + wire("M116,182 L116,200", { stroke: NS.teal, sw: 2 });
-    b += txt(110, 195, "SW2 (Reset)", { anchor: "end", size: 10, fill: NS.teal });
+    b += txt(110, 195, "Reset SW2", { anchor: "end", size: 10, fill: NS.teal });
     b += wire("M124,203 L124,214");
 
     // GND rail
     b += wire("M55,142 L95,142 M55,214 L145,214", { stroke: "#64748b", sw: 1.8 });
     b += txt(42, 146, "0V", { size: 10, fill: NS.muted }) + txt(42, 218, "0V", { size: 10, fill: NS.muted });
 
-    // Top NAND (4011B - IC1a)
-    b += drawGate("NAND", 166, 98, { tag: "4011" }) + wire("M215,98 L312,98");
-    // Bot NAND (4011B - IC1b)
-    b += drawGate("NAND", 166, 158, { tag: "4011" }) + wire("M215,158 L312,158");
+    // Top NAND (IC1 4011B) & Bot NAND (IC2 4011B)
+    b += drawGate("NAND", 166, 98, { tag: "IC1" }) + wire("M215,98 L312,98");
+    b += txt(188, 76, "IC1 4011B", { anchor: "middle", size: 9.5, fill: NS.muted });
+    b += drawGate("NAND", 166, 158, { tag: "IC2" }) + wire("M215,158 L312,158");
+    b += txt(188, 187, "IC2 4011B", { anchor: "middle", size: 9.5, fill: NS.muted });
 
     // Cross-coupling wires
     b += dot(246, 98) + wire("M246,98 L246,120 L150,138 L150,150 L166,150");
     b += dot(260, 158) + wire("M260,158 L260,136 L150,118 L150,106 L166,106");
 
-    // Outputs Q, Q' + 680Ω + LEDs D1, D2 to +5V? (actually to 0V active HIGH output, as in book: output -> 680Ω -> LED -> 0V)
+    // Outputs Q, Q' + R3/R4 680Ω + LEDs D1, D2 to 0V
     b += txt(285, 92, "Q", { size: 11.5, fill: NS.accent });
-    b += `<rect x="312" y="92" width="26" height="12" fill="#fff" stroke="#334155" stroke-width="1.4"/>` + txt(325, 86, "680Ω", { anchor: "middle", size: 9.5, fill: NS.muted });
+    b += `<rect x="312" y="92" width="26" height="12" fill="#fff" stroke="#334155" stroke-width="1.4"/>` + txt(325, 86, "R3 680Ω", { anchor: "middle", size: 9.5, fill: NS.muted });
     b += wire("M338,98 L358,98") + `<polygon points="358,90 374,98 358,106" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>` + wire("M374,90 L374,106 M374,98 L398,98 L398,116");
-    b += txt(396, 86, "LED D1 (Q)", { size: 10.5, fill: NS.accent });
+    b += txt(396, 86, "D1 (Q)", { size: 10.5, fill: NS.accent });
 
     b += txt(285, 152, "Q'", { size: 11.5, fill: NS.teal });
-    b += `<rect x="312" y="152" width="26" height="12" fill="#fff" stroke="#334155" stroke-width="1.4"/>` + txt(325, 146, "680Ω", { anchor: "middle", size: 9.5, fill: NS.muted });
+    b += `<rect x="312" y="152" width="26" height="12" fill="#fff" stroke="#334155" stroke-width="1.4"/>` + txt(325, 146, "R4 680Ω", { anchor: "middle", size: 9.5, fill: NS.muted });
     b += wire("M338,158 L358,158") + `<polygon points="358,150 374,158 358,166" fill="#fecdd3" stroke="#e11d48" stroke-width="1.5"/>` + wire("M374,150 L374,166 M374,158 L398,158 L398,176");
-    b += txt(396, 146, "LED D2 (Q')", { size: 10.5, fill: NS.rose });
+    b += txt(396, 146, "D2 (Q')", { size: 10.5, fill: NS.rose });
     b += wire("M386,116 L410,116 M386,176 L410,176") + txt(414, 120, "0V", { size: 9.5, fill: NS.muted }) + txt(414, 180, "0V", { size: 9.5, fill: NS.muted });
 
     return wrapSvg(490, 224, b);

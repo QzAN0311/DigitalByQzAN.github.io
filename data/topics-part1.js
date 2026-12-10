@@ -123,6 +123,7 @@
           title: "การหาเอาต์พุต Timing Diagram ของ OR Gate ($X = A + B$)",
           prompt: R`กำหนดสัญญาณอินพุต $A$ และ $B$ ที่ป้อนเข้าสู่ <strong>OR Gate</strong> ดังรูป จงวาดรูปคลื่นเอาต์พุต $X$ ในช่วงเวลา $t_0 \dots t_6$`,
           svgKeys: ["ex31_timing"],
+          workSpaceMm: 80,
           solution: R`
             <p>ใช้หลักการของ OR Gate ($X = A + B$): เอาต์พุตจะเป็น HIGH ($1$) เมื่อ $A = 1$ <strong>หรือ</strong> $B = 1$</p>
             <ul class="sol-steps">
@@ -142,6 +143,7 @@
           title: R`การหาเอาต์พุต Timing Diagram ของ AND Gate ($X = A \cdot B$)`,
           prompt: R`กำหนดสัญญาณอินพุต $A$ และ $B$ ป้อนเข้าสู่ <strong>AND Gate</strong> จงหาสัญญาณเอาต์พุต $X$ ในช่วง $t_0 \dots t_6$`,
           svgKeys: ["ex32_timing"],
+          workSpaceMm: 80,
           solution: R`
             <p>ใช้หลักการของ AND Gate ($X = AB$): เอาต์พุตจะเป็น HIGH ($1$) เฉพาะช่วงที่ทั้ง $A=1$ <strong>และ</strong> $B=1$ พร้อมกัน</p>
             <ul class="sol-steps">
@@ -161,6 +163,7 @@
           title: "การใช้ AND Gate และ OR Gate ควบคุมสัญญาณนาฬิกา (Enable Pulse)",
           prompt: R`กำหนดสัญญาณนาฬิกา $A$ จำนวน $6$ พัลส์ และสัญญาณพัลส์ควบคุม $B$ ที่ครอบคลุมพัลส์ลูกที่ $2, 3, 4$ จงเปรียบเทียบเอาต์พุต $X$ เมื่อใช้ <strong>AND Gate</strong> เทียบกับ <strong>OR Gate</strong>`,
           svgKeys: ["slide_clock_and_or"],
+          workSpaceMm: 90,
           solution: R`
             <ul class="sol-steps">
               <li><strong>กรณีใช้ AND Gate ($X = AB$):</strong> ทำหน้าที่เป็น <em>Gate เปิดทาง</em> — สัญญาณนาฬิกา $A$ จะผ่านไปที่เอาต์พุต $X$ เฉพาะช่วงที่ $B=1$ จึงได้พัลส์ออกมาจำนวน <strong>$3$ พัลส์</strong> ส่วนช่วงที่ $B=0$ เอาต์พุตจะถูกปิดเป็น $0$</li>
@@ -174,6 +177,7 @@
           title: "การวิเคราะห์สมการและจำลองวงจรผสม ($X=A'+B'$ และ $X=(A+B)B'$)",
           prompt: R`1) จงสร้างตารางค่าความจริงของวงจร $X = A' + B'$ (NOT $A$ และ NOT $B$ เข้า OR Gate)<br/>2) จากวงจรรูปที่ 3.4 จงลดรูปและวาด Timing Diagram ของ $X = (A + B)B'$`,
           svgKeys: ["slide_not_not_or", "fig34_circuit", "fig34_timing"],
+          workSpaceMm: 110,
           solution: R`
             <p><strong>ข้อ 1)</strong> จากสมการ $X = A' + B' = (AB)'$ (เทียบเท่า NAND Gate) ได้ตารางค่าความจริงดังนี้:</p>
             <table class="data-table compact center-cols" style="max-width:260px;">
@@ -268,6 +272,7 @@
           title: "ลดรูปและเปรียบเทียบวงจร $A + A'B + AB'$ และ $AB(\\overline{\\overline{A} + BC})$",
           prompt: R`1) จงพิสูจน์ว่า $A + A'B + AB' = A + B$<br/>2) จงลดรูป $X = AB(\overline{\overline{A} + BC})$ พร้อมเปรียบเทียบวงจร`,
           svgKeys: ["slide_p20_compare", "slide_p23_compare"],
+          workSpaceMm: 110,
           solution: R`
             <p><strong>ข้อ 1)</strong>
             $$A + A'B + AB' = (A + AB') + A'B = A(1 + B') + A'B = A + A'B = (A + A')(A + B) = 1 \cdot (A + B) = A + B$$
@@ -282,6 +287,7 @@
           badge: "ตัวอย่างที่ 3.3",
           title: "พิสูจน์เอกลักษณ์ $(A' + B)(A + B + D)D' = BD'$",
           prompt: R`จงลดรูปและพิสูจน์ว่า $(A' + B)(A + B + D)D' = BD'$`,
+          workSpaceMm: 100,
           solution: R`
             <p><strong>วิธีที่ 1 (กระจายตามตำรา):</strong>
             $$\begin{aligned}
@@ -300,6 +306,7 @@
           badge: "ตัวอย่างที่ 3.4",
           title: "ลดรูปสมการ $Z = ABC + A'BC' + (C'+D')' + BD' + ABD$",
           prompt: R`จงลดรูปนิพจน์ $Z = ABC + A'BC' + (C' + D')' + BD' + ABD$ ให้สั้นที่สุด`,
+          workSpaceMm: 120,
           solution: R`
             $$\begin{aligned}
             Z &= ABC + A'BC' + CD + BD' + ABD && \text{(DeMorgan: } (C'+D')' = CD\text{)}\\
@@ -319,6 +326,7 @@
           title: "ลดรูปสมการให้มีจำนวน Literal น้อยที่สุด (4 ข้อย่อย)",
           prompt: R`จงลดรูปฟังก์ชันต่อไปนี้ให้เหลือจำนวนลิเทอรัลน้อยที่สุด:<br/>
           (ก) $x + x'y$ &nbsp;&nbsp; (ข) $x(x' + y)$ &nbsp;&nbsp; (ค) $(a+b)c + a + b'c + a'b + abc$ &nbsp;&nbsp; (ง) $(abc + a')(a + c')$`,
+          workSpaceMm: 130,
           solution: R`
             <ul class="sol-steps">
               <li><strong>(ก)</strong> $x + x'y = (x + x')(x + y) = 1 \cdot (x + y) = \mathbf{x + y}$</li>
@@ -336,6 +344,7 @@
           prompt: R`1) <strong>ตัวอย่าง 3.6:</strong> จงลดรูปวงจร $6$ เกต $X = (A'B + C')'(A + C)$ และตรวจสอบเมื่อ $A=0, B=0, C=1$<br/>
           2) <strong>ตัวอย่าง 3.7:</strong> จงเขียนวงจรและลดรูป $y = AC + BC' + A'BC$`,
           svgKeys: ["fig37_ex36"],
+          workSpaceMm: 130,
           solution: R`
             <p><strong>1) ตัวอย่าง 3.6:</strong>
             $$X = (A'B + C')'(A + C) = (A'B)' \cdot C \cdot (A + C) = (A + B')C(A + C)$$
@@ -357,6 +366,7 @@
           title: "เขียนวงจรจากนิพจน์ $x = [D + \\overline{(A+B)C}]E$ และ $\\overline{A}BC(\\overline{A+D})$",
           prompt: R`จงลดรูป $\overline{A}BC(\overline{A+D})$ และเปรียบเทียบการสร้างวงจร $x = [D + \overline{(A+B)C}]E$ แบบตรง ($5$ เกต) กับแบบกระจาย DeMorgan ($6$ เกต)`,
           svgKeys: ["slide_p45_54_x"],
+          workSpaceMm: 110,
           solution: R`
             <ul class="sol-steps">
               <li>$\overline{A}BC(\overline{A+D}) = A'BC(A'D') = A'BCD'$ (ใช้ $A' \cdot A' = A'$)</li>
@@ -375,6 +385,7 @@
           title: "หาคอมพลีเมนต์ของฟังก์ชันโดยใช้ทฤษฎีของ DeMorgan",
           prompt: R`จงหาค่าคอมพลีเมนต์ $F_1'$ และ $F_2'$ ของฟังก์ชันต่อไปนี้:<br/>
           (ก) $F_1 = x'yz' + x'y'z$ &emsp; (ข) $F_2 = x(y'z' + yz)$`,
+          workSpaceMm: 100,
           solution: R`
             <ul class="sol-steps">
               <li><strong>(ก)</strong>
@@ -483,6 +494,7 @@
           badge: "ตัวอย่างที่ 3.9",
           title: "เขียน $F(A,B,C) = A + B'C$ ให้อยู่ในรูป Sum of Minterms",
           prompt: R`จงแสดงฟังก์ชันบูลีน $F(A,B,C) = A + B'C$ ในรูป <strong>Sum of Minterms (SOM)</strong>`,
+          workSpaceMm: 100,
           solution: R`
             <p><strong>วิธีที่ 1 (ขยายด้วยพีชคณิตให้ครบ 3 ตัวแปร):</strong>
             $$\begin{aligned}
@@ -500,6 +512,7 @@
           badge: "ตัวอย่างที่ 3.10",
           title: "แปลง $Z = (VW + XY)(V'W' + X'Y')$ เป็น Sum of Minterms (4 ตัวแปร)",
           prompt: R`จงแสดงฟังก์ชัน $4$ ตัวแปร $Z(V,W,X,Y) = (VW + XY)(V'W' + X'Y')$ ในรูป SOM`,
+          workSpaceMm: 100,
           solution: R`
             $$\begin{aligned}
             Z &= VW \cdot V'W' + VW \cdot X'Y' + XY \cdot V'W' + XY \cdot X'Y' \\
@@ -515,6 +528,7 @@
           title: "แปลง $F = xy + x'z$ เป็น Product of Maxterms และพิสูจน์ $m_1 = M_1'$",
           prompt: R`1) <strong>ตัวอย่าง 3.11:</strong> จงเขียน $F(x,y,z) = xy + x'z$ ให้อยู่ในรูป <strong>Product of Maxterms (POM)</strong><br/>
           2) <strong>ตัวอย่าง 3.12:</strong> จงพิสูจน์ว่า $m_1 = M_1'$`,
+          workSpaceMm: 120,
           solution: R`
             <p><strong>1) ตัวอย่าง 3.11:</strong> ใช้กฎการกระจาย $A + BC = (A+B)(A+C)$:
             $$\begin{aligned}

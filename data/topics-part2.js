@@ -76,24 +76,7 @@
           </div>
         </div>
       `,
-      examples: [
-        {
-          id: "ex-t34-1",
-          badge: "ตัวอย่างประยุกต์ 3.4",
-          title: "การเลือกใช้ไอซีตระกูล 74xx สร้างวงจร $F = (AB)' + C'$",
-          prompt: R`หากต้องการต่อวงจร $F = (AB)' + C'$ บนแผงทดลองโดยใช้ไอซีให้น้อยตัวที่สุด ควรใช้ไอซีเบอร์ใดบ้าง (อ้างอิงจากตาราง 74xx ด้านบน)?`,
-          solution: R`
-            <ul class="sol-steps">
-              <li>สังเกตว่าตามกฎของ DeMorgan: $$F = (AB)' + C' = (AB \cdot C)'$$ ซึ่งคือ <strong>3-Input NAND Gate</strong> (สามารถใช้ไอซี <strong>7410</strong> เพียง $1$ ตัว)</li>
-              <li>หรือถ้าสร้างจากตระกูลพื้นฐาน $2$-อินพุต:
-                <ul>
-                  <li>ใช้ <strong>7400 (Quad 2-in NAND)</strong> เพียง $1$ ตัวเดียว! เพราะ $(AB)'$ ใช้ NAND ตัวที่ 1, $C'$ ใช้ NAND ตัวที่ 2 (ต่อขารวมกัน), และ OR ด้านนอกแทนด้วย NAND ตัวที่ 3 &amp; 4 หรือยุบตาม $((AB)'') \cdot C$ ได้โดยไม่ต้องซื้อ IC หลายเบอร์</li>
-                </ul>
-              </li>
-            </ul>
-          `
-        }
-      ]
+      examples: []
     },
 
     // =========================================================================
@@ -108,7 +91,7 @@
       subtopics: [
         { id: "t35-allgates", code: "3.5.1", title: "ตารางสรุปลอจิกเกตทั้ง 8 ชนิด (ตารางที่ 3.9)", keywords: "AND OR NOT Buffer NAND NOR XOR XNOR comparator table 3.9" },
         { id: "t35-universal", code: "3.5.2", title: "เกตสากล (Universal Gates: NAND-only & NOR-only)", keywords: "universal gate NAND NOR รูปที่ 3.12 3.13" },
-        { id: "t35-examples", code: "3.5.3", title: "ตัวอย่าง 3.13 – 3.14 และการแปลงวงจร (สไลด์ p.93–98)", keywords: "ตัวอย่าง 3.13 3.14 XOR 6 NOR NAND vs NOR" }
+        { id: "t35-examples", code: "3.5.3", title: "ตัวอย่าง 3.13 – 3.14 และแบบฝึกหัดจากสไลด์ p.93–98", keywords: "ตัวอย่าง 3.13 3.14 XOR 6 NOR NAND vs NOR slide 93 98" }
       ],
       notesHtml: R`
         <div class="note-block" id="t35-allgates">
@@ -147,6 +130,7 @@
           title: "Timing Diagram ของ NAND Gate ($X = \\overline{AB}$)",
           prompt: R`กำหนดสัญญาณอินพุต $A$ และ $B$ ป้อนเข้า <strong>NAND Gate</strong> จงหาสัญญาณเอาต์พุต $X$`,
           svgKeys: ["slide_nand_timing"],
+          workSpaceMm: 80,
           solution: R`
             <p>NAND Gate ให้ค่า $X = 0$ เฉพาะช่วงที่ทั้ง $A=1$ และ $B=1$ พร้อมกัน (ช่วงที่เหลือเป็น $1$ ทั้งหมด):<br/>
             ค่า $X$ ในช่วง $t_0 \dots t_6$: <code>1, 0, 1, 0, 1, 1</code> (ตรงข้ามกับ AND Gate ในตัวอย่าง 3.2 ทุกช่วงเวลา)</p>
@@ -158,6 +142,7 @@
           title: "ออกแบบวงจรด้วย NAND ล้วน สำหรับ $X = A+B+C$ และ $X = ABC$",
           prompt: R`จงใช้วงจร NAND ล้วนสร้างฟังก์ชันต่อไปนี้:<br/>(ก) $X = A + B + C$ &emsp; (ข) $X = ABC$`,
           svgKeys: ["ex313_nand"],
+          workSpaceMm: 110,
           solution: R`
             <ul class="sol-steps">
               <li><strong>(ก)</strong> ใส่คอมพลีเมนต์ซ้อนสองชั้นแล้วใช้ DeMorgan:
@@ -172,36 +157,23 @@
         {
           id: "ex3-14",
           badge: "ตัวอย่างที่ 3.14",
-          title: "ลดจำนวน NOR Gate จาก 14 ตัว เหลือ 7 ตัว",
-          prompt: R`วงจรเดิมใช้ NOR Gate ทั้งหมด $14$ ตัว เพื่อสร้างฟังก์ชัน $X = A'BC' + AB'C + AB$ (สมมติหรือลดรูปจาก $A'BC'+AB'C+AB$ หรือ $AC+BC'$ จากฟังก์ชัน $X = A(B+C) + BC'$): จงแสดงวิธีลดรูปสมการจากวงจร $X = AC + BC'$ ให้สร้างด้วย NOR Gate เพียง $7$ ตัว`,
+          title: "ลดจำนวน NOR Gate จาก 16 ตัว เหลือ 7 ตัว",
+          prompt: R`ให้ออกแบบวงจรลอจิกที่กำหนดมาให้นี้ใหม่ ที่ใช้จำนวนเกตน้อยที่สุด ทั้งนี้วงจรที่ออกแบบใหม่ต้องใช้เกตชนิดเดิมที่มีอยู่เท่านั้น (วงจรเดิมใช้ <strong>NOR Gate $16$ ตัว</strong> แทนสมการ $X = A'BC' + AB'C + AB$):`,
           svgKeys: ["ex314_nor"],
+          workSpaceMm: 130,
           solution: R`
-            <p>จาก $A'BC' + AB'C + AB$ เมื่อตรวจสอบการลดรูปตามสไลด์และตำรา:
-            <br/>สำหรับวงจรตัวอย่างที่ 3.14 ที่มีพจน์รวม $X = (A+B)(A'+B'+C')(B+C') \dots$ เมื่อลดรูปพีชคณิตแล้วเหลือ:
-            $$X = AC + BC'$$
-            แปลงให้อยู่ในรูป <strong>NOR ล้วน</strong> (OR ของเทอม AND แต่ละตัวสร้างด้วย NOR-AND):
-            $$X = \overline{\overline{\overline{A' + C'} + \overline{B' + C}}}$$
-            ใช้ NOR $3$ ตัวทำ $A', B', C'$, NOR $2$ ตัวสร้าง $AC$ และ $BC'$, และ NOR $2$ ตัวสุดท้ายทำ OR รวมเป็น <strong>$7$ ตัว</strong></p>
-          `
-        },
-        {
-          id: "slide-xor-nor",
-          badge: "ตัวอย่างเสริม (สไลด์ p.93–98)",
-          title: "แปลงวงจร XOR เป็น NOR ล้วน (6 ตัว) และเปรียบเทียบต้นทุน NAND vs NOR",
-          prompt: R`1) จงแปลงฟังก์ชัน XOR ($Y = A'B + AB'$) ให้สร้างด้วย <strong>NOR Gate ล้วน</strong><br/>
-          2) กำหนดฟังก์ชันจากตารางค่าความจริง $F(x,y,z) = \Sigma(1,3,6,7)$ จงเปรียบเทียบจำนวนเกตเมื่อสร้างด้วย NAND ล้วน กับ NOR ล้วน`,
-          svgKeys: ["slide_xor_6nor"],
-          solution: R`
-            <p><strong>1) XOR ด้วย NOR ล้วน (6 ตัว):</strong>
-            $$Y = A'B + AB' = \overline{\overline{A'B + AB'}} = \overline{\overline{(A + B')' + (A' + B)'}}$$
-            ใช้ NOR ทำ $A', B'$ ($2$ ตัว) + สร้าง $(A+B')'$ และ $(A'+B)'$ ($2$ ตัว) + ทำ OR จาก NOR อีก $2$ ตัว = <strong>$6$ ตัว</strong></p>
-            <p><strong>2) เปรียบเทียบ $F(x,y,z) = \Sigma(1,3,6,7)$:</strong>
-            <ul>
-              <li><strong>รูป SOP (ใช้กับ NAND):</strong> $F = x'y'z + x'yz + xyz' + xyz = \mathbf{x'z + xy}$
-              $\implies F = \overline{(x'z)' \cdot (xy)'}$ ใช้ <strong>NAND เพียง $4$ ตัว</strong> (รวม $x'$ อีก $1$ ตัว)</li>
-              <li><strong>รูป POS (ใช้กับ NOR):</strong> $F = (x + z)(x' + y)$ เมื่อแปลงเป็น NOR ล้วนและทำ $x'$ ต้องใช้เกต <strong>NOR รวมถึง $7$ ตัว</strong></li>
-              <li><strong>สรุป:</strong> ฟังก์ชันนี้เลือกสร้างด้วย <strong>NAND ประหยัดเกตกว่า</strong> ($4$ vs $7$ ตัว)</li>
-            </ul></p>
+            <ol class="sol-steps">
+              <li><strong>ตัดเกตซ้อนกัน (Double Inversion $X = X''$):</strong> วงจรเดิม $16$ ตัว เมื่อตัดเกต NOT-NOR ที่ต่อซ้อนกันออกก่อน จะลดเหลือ $10$ ตัว</li>
+              <li><strong>ลดรูปด้วยพีชคณิตบูลีน:</strong>
+              $$\begin{aligned}
+              X &= A'BC' + AB'C + AB \\
+                &= A'BC' + AB'C + AB(C' + C) = A'BC' + AB'C + ABC' + ABC \\
+                &= (A'BC' + ABC') + (AB'C + ABC) = BC'(A'+A) + AC(B'+B) = \mathbf{AC + BC'}
+              \end{aligned}$$</li>
+              <li><strong>แปลงกลับเป็น NOR Gate ล้วน (เหลือ $7$ ตัว):</strong>
+              $$X = AC + BC' = (A' + C')' + (B' + C)' = \overline{\overline{(A' + C')' + (B' + C)'}}$$
+              ใช้ NOR $3$ ตัวทำ $A', B', C'$, NOR $2$ ตัวสร้าง $(A'+C')' = AC$ และ $(B'+C)' = BC'$, และ NOR $2$ ตัวสุดท้ายทำ OR รวมเป็น <strong>$7$ ตัว</strong> (ประหยัดลงจากเดิม $9$ ตัว!)</li>
+            </ol>
           `
         }
       ]
@@ -232,6 +204,7 @@
                 <li><strong>รูปที่ 3.15 (NOR):</strong> $(x \downarrow y) \downarrow z = \overline{(x+y)' + z} = (x+y)z' \neq (x+y+z)'$</li>
                 <li><strong>รูปที่ 3.16 (NAND):</strong> เมื่อนำ $(vwx)'$ และ $(yz)'$ ป้อนเข้า NAND ชั้นที่ 2 จะได้ $\overline{(vwx)'(yz)'} = vwx + yz \neq (vwxyz)'$ (เป็นวงจร AND-OR สองระดับแทน!)</li>
               </ul>
+              <div class="note-tip"><strong>หมายเหตุทางคณิตศาสตร์:</strong> ในตำราระบุคำว่า "ไม่มีคุณสมบัติการสลับที่" สำหรับการต่อพ่วง NAND/NOR โดยความหมายที่ถูกต้องตามพีชคณิตบูลีนคือ NAND/NOR มีคุณสมบัติสลับที่ ($x \downarrow y = y \downarrow x$) แต่ <strong>ไม่มีคุณสมบัติการเปลี่ยนกลุ่ม (Non-Associative)</strong> จึงทำให้การจัดกลุ่มต่อพ่วง $(x \downarrow y) \downarrow z \neq x \downarrow (y \downarrow z)$ เปลี่ยนฟังก์ชันลอจิกไป</div>
             </li>
           </ul>
           <div class="svg-figure">
@@ -271,6 +244,7 @@
           title: "ตรวจสอบความผิดพลาดของรหัสไบนารี 16 บิตด้วย Odd Parity Checker",
           prompt: R`ข้อมูลขนาด 16 บิตถูกส่งมาภายใต้ระบบ <strong>Odd Parity</strong> จงตรวจสอบผลลัพธ์ของวงจร XOR 16 อินพุต สำหรับข้อมูลต่อไปนี้:<br/>
           (ก) <code>1010 1100 1000 1100</code> &emsp; (ข) <code>1010 1100 1000 1101</code>`,
+          workSpaceMm: 90,
           solution: R`
             <ul class="sol-steps">
               <li><strong>(ก)</strong> นับจำนวนบิต <code>1</code> ใน <code>1010 1100 1000 1100</code>: ได้ $2 + 2 + 1 + 2 = \mathbf{7}$ ตัว (เลขคี่)
@@ -282,18 +256,19 @@
         },
         {
           id: "ex-t36-ctrl",
-          badge: "ตัวอย่างประยุกต์ (รูปที่ 3.19 – 3.20)",
+          badge: "ตัวอย่างประกอบ (รูปที่ 3.19 – 3.20)",
           title: "การคำนวณบิตพาริตี้สำหรับอักษร ASCII 'A' และวงจร 4-Bit Controlled Inverter",
           prompt: R`1) อักษร ASCII <code>'A'</code> มีรหัส 7 บิตคือ <code>100 0001</code> เมื่อผ่านวงจร Odd Parity Generator (รูปที่ 3.19) บิตพาริตี้ $P$ จะมีค่าเท่าใด และได้ข้อมูล 8 บิตเป็นอย่างไร?<br/>
-          2) หากป้อน $A_3A_2A_1A_0 = 1011$ เข้าสู่วงจร Controlled Inverter (รูปที่ 3.20) จงหาเอาต์พุต $Y_3Y_2Y_1Y_0$ เมื่อ $X = 0$ และ $X = 1$`,
+          2) หากป้อน $A_3A_2A_1A_0 = 0101$ เข้าสู่วงจร Controlled Inverter (รูปที่ 3.20) จงหาเอาต์พุต $Y_3Y_2Y_1Y_0$ เมื่อ $X = 0$ และ $X = 1$`,
+          workSpaceMm: 110,
           solution: R`
             <ul class="sol-steps">
               <li><strong>ข้อ 1)</strong> <code>100 0001</code> มีเลข <code>1</code> อยู่ $2$ ตัว (เลขคู่) $\implies$ 7-in XOR ให้ผลลัพธ์ $0$ $\implies$ ผ่าน NOT Gate ได้บิตพาริตี้ <strong>$P = 1$</strong>
               <br/>ข้อมูล 8 บิตที่ส่งออกคือ <strong><code>1100 0001</code></strong> (รวมเลข <code>1</code> ทั้งหมด $3$ ตัว = เลขคี่)</li>
               <li><strong>ข้อ 2)</strong>
                 <ul>
-                  <li>เมื่อ $X = 0$: $Y = A \oplus 0 = \mathbf{1011}$ (ส่งผ่านข้อมูลเดิม)</li>
-                  <li>เมื่อ $X = 1$: $Y = A \oplus 1 = \mathbf{0100}$ (กลับบิตทุกตัวเป็น 1's Complement)</li>
+                  <li>เมื่อ $X = 0$: $Y = A \oplus 0 = \mathbf{0101}$ (ส่งผ่านข้อมูลเดิม)</li>
+                  <li>เมื่อ $X = 1$: $Y = A \oplus 1 = \mathbf{1010}$ (กลับบิตทุกตัวเป็น 1's Complement)</li>
                 </ul>
               </li>
             </ul>

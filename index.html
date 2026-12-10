@@ -53,7 +53,7 @@
         <section class="panel-group">
           <div class="panel-label">โหมดเอกสารด่วน</div>
           <div class="preset-grid">
-            <button type="button" class="preset-btn active" data-preset="student" title="สรุป + ตัวอย่าง + โจทย์ + เส้นบรรทัด (ซ่อนเฉลย)">
+            <button type="button" class="preset-btn active" data-preset="student" title="สรุป + ตัวอย่าง + โจทย์ + พื้นที่ว่างทดและแสดงวิธีทำ 2 เท่า (ซ่อนเฉลย)">
               <span class="preset-dot dot-blue"></span>ชุดนักเรียน
             </button>
             <button type="button" class="preset-btn" data-preset="teacher" title="สรุป + ตัวอย่าง + โจทย์ + เฉลยละเอียดทุกข้อ">
@@ -65,14 +65,10 @@
           </div>
         </section>
 
-        <!-- Exercise Set Switcher -->
+        <!-- Source Integrity -->
         <section class="panel-group">
-          <div class="panel-label">ชุดโจทย์แบบฝึกหัด</div>
-          <div class="segmented-control" id="setSwitcher" role="tablist" aria-label="เลือกชุดแบบฝึกหัด">
-            <button type="button" class="seg-btn active" data-set="original" role="tab" aria-selected="true">ชุดต้นฉบับ PDF</button>
-            <button type="button" class="seg-btn" data-set="practice" role="tab" aria-selected="false">ชุดฝึกฝนเสริม</button>
-          </div>
-          <p class="panel-hint" id="setHintText"></p>
+          <div class="panel-label">แหล่งที่มาของโจทย์</div>
+          <div class="source-badge-box">ต้นฉบับ PDF 100% — รวมโจทย์จากตำราบทที่ 3 (ข้อ 3.1–3.8) และสไลด์สอนครั้งที่ 3 (p.93–98) ไม่มีโจทย์แต่งเพิ่ม</div>
         </section>
 
         <!-- Display & PDF Options -->
@@ -99,7 +95,7 @@
             <span class="switch"></span>
           </label>
           <label class="toggle-row">
-            <span>พื้นที่ว่างสำหรับแสดงวิธีทำ</span>
+            <span>พื้นที่ว่างทดและแสดงวิธีทำ (เผื่อ 2 เท่า)</span>
             <input type="checkbox" id="optShowLines" checked />
             <span class="switch"></span>
           </label>
@@ -264,7 +260,6 @@
   <script src="data/topics-part1.js"></script>
   <script src="data/topics-part2.js"></script>
   <script src="data/exercises-original.js"></script>
-  <script src="data/exercises-practice.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
