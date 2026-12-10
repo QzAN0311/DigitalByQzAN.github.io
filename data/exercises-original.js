@@ -38,8 +38,8 @@
           solution: R`
             <p><strong>ขั้นตอนการแปลงสมการ (ใช้ NOR Gate ล้วน $6$ ตัว):</strong></p>
             $$\begin{aligned}
-            Y &= A'B + AB' = (A + B')' + (A' + B)' && \text{(DeMorgan: } X'Y = (X+Y')'\text{)}\\
-            &= \overline{\overline{(A + B')' + (A' + B)'}} && \text{(Double Complement ให้เป็นรูป NOR ต่อ NOT-NOR)}
+            Y &= A'B + AB' = (A + B')' + (A' + B)' && (\text{DeMorgan: } X'Y=(X+Y')')\\
+            &= \overline{\overline{(A + B')' + (A' + B)'}} && (\text{Double Complement})
             \end{aligned}$$
             <p>ใช้ NOR ทำ Inverter $2$ ตัว ($A', B'$) + NOR สร้าง $(A+B')'$ และ $(A'+B)'$ ($2$ ตัว) + NOR สองตัวทำ OR รวม = <strong>$6$ ตัว</strong></p>
             <div class="svg-figure"><div class="svg-inline" data-svg="slide_xor_6nor"></div></div>
@@ -176,7 +176,8 @@
                 &= B\big[(A + D') + A'C' + CD\big] \\
                 &= B\big[A + D' + C' + CD\big] \\
                 &= B\big[A + D' + C' + D\big] \\
-                &= B\big[A + (D' + D) + C'\big] = B \cdot 1 = \mathbf{B} \quad (1\text{ ลิเทอรัล})
+                &= B\big[A + (D' + D) + C'\big] \\
+                &= B \cdot 1 = \mathbf{B} \quad (1\text{ ลิเทอรัล})
                 \end{aligned}$$
               `
             },
@@ -187,7 +188,8 @@
                 $$\begin{aligned}
                 (A' + C)(A' + C')(A + B + C'D) &= (A' + CC')(A + B + C'D) \\
                 &= A'(A + B + C'D) \\
-                &= A'A + A'(B + C'D) = \mathbf{A'(B + C'D)} \quad (4\text{ ลิเทอรัล})
+                &= A'A + A'(B + C'D) \\
+                &= \mathbf{A'(B + C'D)} \quad (4\text{ ลิเทอรัล})
                 \end{aligned}$$
               `
             }

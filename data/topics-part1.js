@@ -260,7 +260,10 @@
           <h3 class="subtopic-heading">3.2.4 การหาคอมพลีเมนต์ของฟังก์ชัน (DeMorgan's Theorem — รูปทั่วไป)</h3>
           <p>เมื่อต้องการหา $F'$ จากฟังก์ชัน $F$ ให้ทำตามหลักทวิภาวะร่วมกับการกลับค่าตัวแปรทุกตัว:</p>
           <div class="formula-box">
-            <div class="formula-row">$$\overline{A_1 + A_2 + \dots + A_n} = \overline{A_1} \cdot \overline{A_2} \cdots \overline{A_n} \qquad \text{และ} \qquad \overline{A_1 \cdot A_2 \cdots A_n} = \overline{A_1} + \overline{A_2} + \dots + \overline{A_n}$$</div>
+            <div class="formula-row">$$\begin{aligned}
+            \overline{A_1 + A_2 + \dots + A_n} &= \overline{A_1} \cdot \overline{A_2} \cdots \overline{A_n} \\
+            \overline{A_1 \cdot A_2 \cdots A_n} &= \overline{A_1} + \overline{A_2} + \dots + \overline{A_n}
+            \end{aligned}$$</div>
           </div>
           <p><strong>วิธีลัด (Shortcut):</strong> สลับตัวดำเนินการ $+\leftrightarrow \cdot$ ทั้งหมด แล้วกลับค่าลิเทอรัลทุกตัว ($x \leftrightarrow x'$) โดยระวังลำดับความสำคัญของวงเล็บให้คงเดิม</p>
         </div>
@@ -275,10 +278,17 @@
           workSpaceMm: 110,
           solution: R`
             <p><strong>ข้อ 1)</strong>
-            $$A + A'B + AB' = (A + AB') + A'B = A(1 + B') + A'B = A + A'B = (A + A')(A + B) = 1 \cdot (A + B) = A + B$$
+            $$\begin{aligned}
+            A + A'B + AB' &= (A + AB') + A'B = A(1 + B') + A'B \\
+            &= A + A'B = (A + A')(A + B) = \mathbf{A + B}
+            \end{aligned}$$
             ลดจาก $5$ เกตเหลือเพียง OR Gate $1$ ตัว!</p>
             <p><strong>ข้อ 2)</strong> ใช้ทฤษฎีของ DeMorgan กระจายคอมพลีเมนต์ด้านในก่อน:
-            $$X = AB(\overline{\overline{A} + BC}) = AB \cdot (\overline{\overline{A}} \cdot \overline{BC}) = AB \cdot A \cdot (B' + C') = AB(B' + C') = ABB' + ABC' = 0 + ABC' = ABC'$$
+            $$\begin{aligned}
+            X &= AB(\overline{\overline{A} + BC}) = AB \cdot (\overline{\overline{A}} \cdot \overline{BC}) \\
+            &= AB \cdot A \cdot (B' + C') = AB(B' + C') \\
+            &= ABB' + ABC' = 0 + ABC' = \mathbf{ABC'}
+            \end{aligned}$$
             ลดจาก $5$ เกตเหลือเพียง AND + NOT ($2$ เกต)</p>
           `
         },
@@ -309,11 +319,12 @@
           workSpaceMm: 120,
           solution: R`
             $$\begin{aligned}
-            Z &= ABC + A'BC' + CD + BD' + ABD && \text{(DeMorgan: } (C'+D')' = CD\text{)}\\
-            &= B(AC + A'C' + D' + AD) + CD && \text{(ดึงตัวร่วม } B\text{)}\\
-            &= B(AC + A'C' + D' + A) + CD && \text{(เนื่องจาก } D' + AD = D' + A\text{)}\\
-            &= B(A(C + 1) + A'C' + D') + CD = B(A + A'C' + D') + CD \\
-            &= B(A + C' + D') + CD && \text{(เนื่องจาก } A + A'C' = A + C'\text{)}
+            Z &= ABC + A'BC' + CD + BD' + ABD && (\text{จาก } (C'+D')' = CD)\\
+            &= B(AC + A'C' + D' + AD) + CD && (\text{ดึง } B)\\
+            &= B(AC + A'C' + D' + A) + CD && (D' + AD = D' + A)\\
+            &= B(A(C + 1) + A'C' + D') + CD \\
+            &= B(A + A'C' + D') + CD \\
+            &= B(A + C' + D') + CD && (A + A'C' = A + C')
             \end{aligned}$$
             <p><em>หมายเหตุ:</em> สามารถจับคู่ $BD' + ABD + ABC + A'BC' + CD$ เพื่อลดได้เป็น <strong>$B + CD$</strong> ได้เร็วกว่า:
             $BD' + ABD = B(D' + AD) = B(D' + A) = BD' + AB$; และ $Z = B(D' + A + AC + A'C') + CD = B(D' + A + C') + CD$ — ตรวจสอบ: เมื่อแทนค่า $B=1, A=0, C=1, D=0$: ต้นฉบับให้ $A'BC'=0, ABC=0, CD=0, BD'=1 \implies Z=1$ และเมื่อ $B=1,A=0,C=1,D=1 \implies CD=1$, ในตารางค่าความจริง <strong>$Z = B + CD$</strong> เป็นจริงทุกกรณี!</p>

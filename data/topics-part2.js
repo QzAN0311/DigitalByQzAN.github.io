@@ -167,8 +167,10 @@
               <li><strong>ลดรูปด้วยพีชคณิตบูลีน:</strong>
               $$\begin{aligned}
               X &= A'BC' + AB'C + AB \\
-                &= A'BC' + AB'C + AB(C' + C) = A'BC' + AB'C + ABC' + ABC \\
-                &= (A'BC' + ABC') + (AB'C + ABC) = BC'(A'+A) + AC(B'+B) = \mathbf{AC + BC'}
+                &= A'BC' + AB'C + AB(C' + C) \\
+                &= A'BC' + AB'C + ABC' + ABC \\
+                &= (A'BC' + ABC') + (AB'C + ABC) \\
+                &= BC'(A'+A) + AC(B'+B) = \mathbf{AC + BC'}
               \end{aligned}$$</li>
               <li><strong>แปลงกลับเป็น NOR Gate ล้วน (เหลือ $7$ ตัว):</strong>
               $$X = AC + BC' = (A' + C')' + (B' + C)' = \overline{\overline{(A' + C')' + (B' + C)'}}$$

@@ -1034,25 +1034,25 @@
     let b = "";
     b += txt(245, 16, "รูปที่ 4.32 วงจร 2 ระดับสมมูลกันของ F = (AB + CD + E)'", { anchor: "middle", size: 11.5, fill: NS.accent });
     // (a) AND-NOR
-    b += txt(75, 36, "(ก) AND-NOR", { anchor: "middle", size: 10.5, fill: NS.muted });
-    b += txt(8, 52, "A,B") + wire("M30,46 L52,46 M30,54 L52,54");
-    b += drawGate("AND", 52, 50) + wire("M93,50 L114,50 L114,68 L126,68");
-    b += txt(8, 86, "C,D") + wire("M30,82 L52,82 M30,88 L52,88");
-    b += drawGate("AND", 52, 84) + wire("M93,84 L126,84");
-    b += txt(8, 114, "E") + wire("M30,110 L114,110 L114,96 L126,96");
-    b += drawGate("NOR", 120, 82) + wire("M172,82 L192,82") + txt(196, 86, "F");
+    b += txt(75, 34, "(ก) AND-NOR", { anchor: "middle", size: 10.5, fill: NS.muted });
+    b += txt(8, 62, "A,B") + wire("M30,54 L52,54 M30,62 L52,62");
+    b += drawGate("AND", 52, 58) + wire("M93,58 L114,58 L114,76 L126,76");
+    b += txt(8, 96, "C,D") + wire("M30,90 L52,90 M30,96 L52,96");
+    b += drawGate("AND", 52, 92) + wire("M93,92 L126,92");
+    b += txt(8, 124, "E") + wire("M30,120 L114,120 L114,106 L126,106");
+    b += drawGate("NOR", 120, 91) + wire("M172,91 L192,91") + txt(196, 95, "F");
 
     // (b) NAND-AND
     const bx = 250;
-    b += txt(bx + 85, 36, "(ข) NAND-AND", { anchor: "middle", size: 10.5, fill: NS.teal });
-    b += txt(bx + 8, 52, "A,B") + wire(`M${bx + 30},48 L${bx + 52},48 M${bx + 30},54 L${bx + 52},54`);
-    b += drawGate("NAND", bx + 52, 50) + wire(`M${bx + 101},50 L${bx + 114},50 L${bx + 114},68 L${bx + 126},68`);
-    b += txt(bx + 8, 86, "C,D") + wire(`M${bx + 30},82 L${bx + 52},82 M${bx + 30},88 L${bx + 52},88`);
-    b += drawGate("NAND", bx + 52, 84) + wire(`M${bx + 101},84 L${bx + 126},84`);
-    b += txt(bx + 8, 114, "E") + wire(`M${bx + 30},110 L${bx + 52},110`);
-    b += drawGate("NOT", bx + 52, 110) + wire(`M${bx + 86},110 L${bx + 114},110 L${bx + 114},96 L${bx + 126},96`);
-    b += drawGate("AND", bx + 126, 82) + wire(`M${bx + 167},82 L${bx + 190},82`) + txt(bx + 194, 86, "F", { fill: NS.teal });
-    return wrapSvg(480, 134, b);
+    b += txt(bx + 85, 34, "(ข) NAND-AND", { anchor: "middle", size: 10.5, fill: NS.teal });
+    b += txt(bx + 8, 62, "A,B") + wire(`M${bx + 30},54 L${bx + 52},54 M${bx + 30},62 L${bx + 52},62`);
+    b += drawGate("NAND", bx + 52, 58) + wire(`M${bx + 101},58 L${bx + 114},58 L${bx + 114},76 L${bx + 126},76`);
+    b += txt(bx + 8, 96, "C,D") + wire(`M${bx + 30},90 L${bx + 52},90 M${bx + 30},96 L${bx + 52},96`);
+    b += drawGate("NAND", bx + 52, 92) + wire(`M${bx + 101},92 L${bx + 126},92`);
+    b += txt(bx + 8, 124, "E") + wire(`M${bx + 30},120 L${bx + 52},120`);
+    b += drawGate("NOT", bx + 52, 120) + wire(`M${bx + 86},120 L${bx + 114},120 L${bx + 114},106 L${bx + 126},106`);
+    b += drawGate("AND", bx + 126, 91) + wire(`M${bx + 167},91 L${bx + 190},91`) + txt(bx + 194, 95, "F", { fill: NS.teal });
+    return wrapSvg(480, 144, b);
   })();
 
   // =========================================================================

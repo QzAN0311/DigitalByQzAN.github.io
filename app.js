@@ -149,7 +149,8 @@
 
   function buildWorkSpace(heightMm) {
     if (!state.showLines || state.showSolutions || !heightMm) return "";
-    return `<div class="work-space-box" style="min-height:${heightMm}mm;" aria-label="พื้นที่ว่างสำหรับทดและแสดงวิธีทำ"><span class="work-space-label">พื้นที่ทดและแสดงวิธีทำ</span></div>`;
+    const tier = heightMm <= 95 ? "ws-compact" : heightMm <= 155 ? "ws-half" : "ws-full";
+    return `<div class="work-space-box ${tier}" style="--ws-h:${heightMm}mm;" aria-label="พื้นที่ว่างสำหรับทดและแสดงวิธีทำ"><span class="work-space-label">พื้นที่ทดและแสดงวิธีทำ</span></div>`;
   }
 
   // Hydrate URL query parameters (?chapter=ch3|ch4&topic=...&preset=...&sub=...)
@@ -856,6 +857,7 @@
   // ---------- Render Examples & Problems ----------
   function renderExampleCard(ex) {
     const isExpanded = state.showSolutions || openInlineExamples.has(ex.id);
+    const hasWs = !isExpanded && state.showLines;
     const svgsHtml = (ex.svgKeys || [])
       .map((k) => `<div class="svg-figure"><div class="svg-inline" data-svg="${k}"></div></div>`)
       .join("");
@@ -865,7 +867,7 @@
       : buildWorkSpace(ex.workSpaceMm || 80);
 
     return `
-      <div class="example-card" id="${ex.id}">
+      <div class="example-card${hasWs ? " has-workspace" : ""}" id="${ex.id}">
         <div class="example-head">
           <div class="example-title-wrap">
             <span class="example-badge">${escapeHtml(ex.badge)}</span>
@@ -882,6 +884,7 @@
 
   function renderProblemCard(p) {
     const isExpanded = state.showSolutions || openInlineProblems.has(p.id);
+    const hasWs = !isExpanded && state.showLines;
     const badgeHtml = p.badge ? `<span class="problem-badge">${escapeHtml(p.badge)}</span>` : "";
     const svgsHtml = (p.svgKeys || [])
       .map((k) => `<div class="svg-figure"><div class="svg-inline" data-svg="${k}"></div></div>`)
@@ -896,7 +899,7 @@
           const solBlock = isExpanded
             ? `<div class="solution-box"><span class="sol-tag">เฉลย</span><div>${sub.solution}</div></div>`
             : buildWorkSpace(sub.workSpaceMm || 75);
-          return `<div class="sub-calc-item"><div>${sub.label}</div>${solBlock}</div>`;
+          return `<div class="sub-calc-item${hasWs ? " has-workspace" : ""}"><div class="sub-calc-label">${sub.label}</div>${solBlock}</div>`;
         })
         .join("");
 
@@ -918,7 +921,7 @@
         ? `<div class="solution-box"><span class="sol-tag">เฉลยและวิธีทำ</span><div>${p.solution}</div></div>`
         : buildWorkSpace(p.workSpaceMm || 75);
       return `
-        <div class="problem-card" id="${p.id}">
+        <div class="problem-card${hasWs ? " has-workspace" : ""}" id="${p.id}">
           <div class="example-head">
             <div class="problem-prompt"><span class="problem-num">${p.num}.</span><div>${badgeHtml}${p.prompt}</div></div>
             ${toggleBtn}
@@ -934,7 +937,7 @@
       : buildWorkSpace(p.workSpaceMm || 110);
 
     return `
-      <div class="problem-card" id="${p.id}">
+      <div class="problem-card${hasWs ? " has-workspace" : ""}" id="${p.id}">
         <div class="example-head">
           <div class="problem-prompt"><span class="problem-num">${p.num}.</span><div>${badgeHtml}${p.prompt}</div></div>
           ${toggleBtn}

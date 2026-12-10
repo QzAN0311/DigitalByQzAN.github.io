@@ -891,7 +891,8 @@ code {
   font-size: 13.5px;
 }
 
-.note-warning {
+.note-warning,
+.note-warn {
   margin-top: 8px;
   padding: 7px 11px;
   border-radius: 6px;
@@ -1094,6 +1095,8 @@ code {
   font-weight: 700;
   color: var(--accent);
   min-width: 28px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .sub-calc-list {
@@ -1121,6 +1124,7 @@ code {
   border: 1px solid #e2e8f0;
   border-radius: 8px;
   background: #ffffff;
+  min-height: var(--ws-h, 80mm);
   box-sizing: border-box;
   position: relative;
 }
@@ -1675,11 +1679,11 @@ code {
 /* ---------- Authentic A4 Print / PDF Export CSS ---------- */
 @page {
   size: A4 portrait;
-  margin: 12mm 13mm 14mm 13mm;
+  margin: 10mm 11mm 12mm 11mm;
   @bottom-right {
     content: "หน้า " counter(page) " / " counter(pages);
     font-family: "Sarabun", "Leelawadee UI", sans-serif;
-    font-size: 9.5pt;
+    font-size: 9pt;
     color: #475569;
   }
 }
@@ -1691,7 +1695,8 @@ code {
     print-color-adjust: exact !important;
   }
 
-  .no-print {
+  .no-print,
+  .sim-block {
     display: none !important;
   }
 
@@ -1712,47 +1717,175 @@ code {
     margin: 0 !important;
     box-shadow: none !important;
     border-radius: 0 !important;
-    font-size: 13.5px !important;
-    line-height: 1.55 !important;
+    font-size: 12.8px !important;
+    line-height: 1.48 !important;
+  }
+
+  /* Compact spacing for clean A4 flow */
+  .doc-header {
+    padding-bottom: 7px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .topic-section {
+    margin-top: 12px !important;
+  }
+
+  .topic-section:first-of-type {
+    margin-top: 4px !important;
+  }
+
+  /* Flatten vertical flex containers so Chromium paginates reliably */
+  .notes-card,
+  .sub-calc-list {
+    display: block !important;
+  }
+
+  .notes-card {
+    margin-bottom: 8px !important;
+  }
+
+  .topic-banner {
+    display: block !important;
+    padding: 7px 12px !important;
+    margin-bottom: 8px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .topic-subtitle {
+    display: block;
+    margin-top: 2px;
   }
 
   .note-block,
   .example-card,
-  .problem-card,
-  .sub-calc-item,
-  .work-space-box,
-  .sim-panel,
-  .data-table,
-  .svg-figure,
-  .formula-box {
-    break-inside: avoid;
-    page-break-inside: avoid;
+  .problem-card {
+    padding: 7px 10px !important;
+    margin-bottom: 8px !important;
   }
 
-  .problem-card.has-subitems {
+  .note-block {
+    margin-bottom: 8px !important;
+  }
+
+  .sub-calc-list {
+    margin: 6px 0 0 14px !important;
+  }
+
+  .sub-calc-item {
+    padding-top: 5px !important;
+    margin-bottom: 7px !important;
+  }
+
+  /* Allow large containers (notes/solutions) to flow across pages smoothly */
+  .note-block,
+  .example-card,
+  .problem-card,
+  .sub-calc-item,
+  .solution-box {
     break-inside: auto !important;
     page-break-inside: auto !important;
   }
 
-  .problem-card.has-subitems > .example-head {
-    break-after: avoid;
-    page-break-after: avoid;
+  /* Never split atomic blocks or short student-mode cards with blank workspaces */
+  .svg-figure,
+  .formula-box,
+  .note-tip,
+  .note-warning,
+  .note-warn,
+  .gate-card,
+  .work-space-box,
+  .example-head,
+  .problem-prompt,
+  .has-workspace,
+  .data-table.compact,
+  tr,
+  thead {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 
+  /* Keep headings & prompts attached to what follows */
+  .section-block-title,
+  .subtopic-heading,
+  .example-head,
+  .example-prompt,
+  .problem-card.has-subitems > .example-head,
+  .sub-calc-label,
+  .sol-tag,
+  .table-title {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  /* Prevent .sol-tag pill from stranding alone at page bottom */
+  .sol-tag {
+    display: block !important;
+    width: fit-content !important;
+  }
+
+  .solution-box > div,
+  .solution-box > div > :first-child {
+    break-before: avoid !important;
+    page-break-before: avoid !important;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  p, li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Scale figures neatly and eliminate print scrollbars */
+  .svg-figure {
+    margin: 6px 0 !important;
+    padding: 5px 8px !important;
+  }
+
+  .svg-inline {
+    overflow: visible !important;
+  }
+
+  .svg-figure svg {
+    max-height: 82mm !important;
+    width: auto !important;
+    max-width: 100% !important;
+  }
+
+  .katex-display,
+  .formula-row {
+    overflow: visible !important;
+    font-size: 0.92em !important;
+    margin: 4px 0 !important;
+  }
+
+  /* 2x Blank Workspaces tuned for A4 packing (2 half-page items fit per sheet) */
   .work-space-box {
+    margin-top: 6px !important;
     border: 1px solid #d1d5db;
     background: #ffffff !important;
   }
 
-  .work-space-label {
-    color: #94a3b8;
+  .work-space-box.ws-compact {
+    min-height: var(--ws-h, 75mm) !important;
   }
 
-  .topic-banner,
-  .section-block-title,
-  .subtopic-heading {
-    break-after: avoid;
-    page-break-after: avoid;
+  .work-space-box.ws-half {
+    min-height: 98mm !important;
+  }
+
+  .work-space-box.ws-full {
+    min-height: min(var(--ws-h, 165mm), 170mm) !important;
+  }
+
+  .work-space-label {
+    color: #94a3b8;
   }
 }
 
