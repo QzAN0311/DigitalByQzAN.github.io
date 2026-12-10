@@ -146,6 +146,81 @@ code {
   font-family: var(--font-doc);
 }
 
+/* Chapter Switcher (Sidebar & Topbar) */
+.chapter-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.chapter-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: var(--sidebar-surface);
+  color: #cbd5e1;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.chapter-btn span {
+  font-size: 10.2px;
+  font-weight: 400;
+  color: #94a3b8;
+  line-height: 1.25;
+}
+
+.chapter-btn:hover {
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+
+.chapter-btn.active {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.36), rgba(13, 148, 136, 0.26));
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+
+.chapter-btn.active span {
+  color: #dbeafe;
+}
+
+.top-chapter-switcher {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9px;
+  padding: 2px;
+  background: #e2e8f0;
+  border: 1px solid #cbd5e1;
+  gap: 2px;
+}
+
+.top-ch-btn {
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.top-ch-btn.active {
+  background: #0f172a;
+  color: #ffffff;
+}
+
 /* Sidebar Topic Switcher + Pop-out */
 .sidebar-topic-list {
   display: flex;
@@ -1243,6 +1318,80 @@ code {
   background: #f8fafc;
   border: 1px solid #cbd5e1;
   font-size: 13.5px;
+}
+
+/* Chapter 4 Interactive K-Map Grid Simulator */
+.kmap-sim-wrap {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: start;
+  margin-top: 8px;
+}
+
+.kmap-interactive-table {
+  border-collapse: collapse;
+  font-family: "Consolas", "Sarabun", monospace;
+  user-select: none;
+}
+
+.kmap-interactive-table th {
+  padding: 4px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #334155;
+  text-align: center;
+}
+
+.kmap-interactive-table td {
+  padding: 2px;
+}
+
+.kmap-cell-btn {
+  position: relative;
+  width: 52px;
+  height: 44px;
+  border-radius: 7px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.kmap-cell-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.kmap-cell-btn.val-1 {
+  background: #dbeafe;
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+
+.kmap-cell-btn.val-x {
+  background: #fef3c7;
+  border-color: #d97706;
+  color: #b45309;
+}
+
+.kmap-cell-mt {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 9px;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+@media screen and (max-width: 780px) {
+  .kmap-sim-wrap {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ---------- Quick-Jump Pop-up Widget ---------- */

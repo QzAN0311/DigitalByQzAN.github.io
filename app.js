@@ -1,25 +1,70 @@
 // DigitalSheet Studio — Topic-Windowed Interactive Worksheet, Quick-Jump Popup, Simulators & PDF Export
 
 (function () {
-  const CHAPTER = window.DIGITAL_CHAPTER || { topics: [], sets: {} };
   const SVGS = window.DIGITAL_SVGS || {};
   const B = window.DIGITAL_SVG_BUILDERS || {};
 
-  const WINDOW_OPTIONS = [
-    { id: "all", code: "ทั้งหมด", short: "รวมทั้งบทที่ 3", full: "ทั้งหมด (3.1–3.6 & ท้ายบท)" },
-    { id: "t31", code: "3.1", short: "สัจพจน์ & เกต", full: "3.1 สัจพจน์ & เกตพื้นฐาน" },
-    { id: "t32", code: "3.2", short: "ทฤษฎี & ลดรูป", full: "3.2 ทฤษฎีและการลดรูป" },
-    { id: "t33", code: "3.3", short: "Canonical & SOP/POS", full: "3.3 Canonical & Standard Forms" },
-    { id: "t34", code: "3.4", short: "16 ฟังก์ชัน & 74xx", full: "3.4 ตัวกระทำ 16 แบบ & ไอซี 74xx" },
-    { id: "t35", code: "3.5", short: "เกตสากล NAND/NOR", full: "3.5 เกต 8 ชนิด & NAND/NOR" },
-    { id: "t36", code: "3.6", short: "ขยายอินพุต & XOR", full: "3.6 ขยายอินพุต & Parity/XOR" },
-    { id: "ex3", code: "ท้ายบท", short: "แบบฝึกหัด 3.1–3.8", full: "แบบฝึกหัดท้ายบท 3.1–3.8" }
-  ];
+  const CHAPTER_DEFS = {
+    ch3: {
+      id: "ch3",
+      num: "3",
+      shortName: "บทที่ 3 พีชคณิตบูลีน",
+      docSubDefault: "บทที่ 3: พีชคณิตบูลีนและลอจิกเกท (Boolean Algebra & Logic Gates)",
+      docOrgDefault: "อ้างอิงบทที่ 3 พีชคณิตบูลีนและลอจิกเกท • สไลด์สอนครั้งที่ 3",
+      pageTitle: "DigitalSheet Studio — บทที่ 3 พีชคณิตบูลีนและลอจิกเกท",
+      sourceBadge: "ต้นฉบับ PDF 100% — รวมโจทย์จากตำราบทที่ 3 (ข้อ 3.1–3.8) และสไลด์สอนครั้งที่ 3 (p.93–98) ไม่มีโจทย์แต่งเพิ่ม",
+      exerciseTitle: "โจทย์แบบฝึกหัดท้ายบทที่ 3",
+      exerciseSub: "แบบฝึกหัดท้ายบทที่ 3",
+      searchPlaceholder: "ค้นหา เช่น DeMorgan, Minterm, 74LS00, Parity, 3.8...",
+      data: window.DIGITAL_CHAPTER || { topics: [], sets: {} },
+      windowOptions: [
+        { id: "all", code: "ทั้งหมด", short: "รวมทั้งบทที่ 3", full: "ทั้งหมด (3.1–3.6 & ท้ายบท)" },
+        { id: "t31", code: "3.1", short: "สัจพจน์ & เกต", full: "3.1 สัจพจน์ & เกตพื้นฐาน" },
+        { id: "t32", code: "3.2", short: "ทฤษฎี & ลดรูป", full: "3.2 ทฤษฎีและการลดรูป" },
+        { id: "t33", code: "3.3", short: "Canonical & SOP/POS", full: "3.3 Canonical & Standard Forms" },
+        { id: "t34", code: "3.4", short: "16 ฟังก์ชัน & 74xx", full: "3.4 ตัวกระทำ 16 แบบ & ไอซี 74xx" },
+        { id: "t35", code: "3.5", short: "เกตสากล NAND/NOR", full: "3.5 เกต 8 ชนิด & NAND/NOR" },
+        { id: "t36", code: "3.6", short: "ขยายอินพุต & XOR", full: "3.6 ขยายอินพุต & Parity/XOR" },
+        { id: "ex3", code: "ท้ายบท", short: "แบบฝึกหัด 3.1–3.8", full: "แบบฝึกหัดท้ายบท 3.1–3.8" }
+      ]
+    },
+    ch4: {
+      id: "ch4",
+      num: "4",
+      shortName: "บทที่ 4 การลดทอน & K-Map",
+      docSubDefault: "บทที่ 4: การลดทอนบูลีนฟังก์ชัน (Karnaugh Map & Logic Simplification)",
+      docOrgDefault: "อ้างอิงบทที่ 4 การลดทอนบูลลีนฟังก์ชั่น • สไลด์สอนครั้งที่ 4",
+      pageTitle: "DigitalSheet Studio — บทที่ 4 การลดทอนบูลีนฟังก์ชัน (K-Map)",
+      sourceBadge: "ต้นฉบับ PDF 100% — รวมโจทย์จากตำราบทที่ 4 (ข้อ 4.1–4.8) และสไลด์สอนครั้งที่ 4 (ข้อ 4.3 สไลด์, 4.9, 4.10) ไม่มีโจทย์แต่งเพิ่ม",
+      exerciseTitle: "โจทย์แบบฝึกหัดท้ายบทที่ 4",
+      exerciseSub: "แบบฝึกหัดท้ายบทที่ 4",
+      searchPlaceholder: "ค้นหา เช่น K-Map, Gray, POS, Don't-Care, NAND, NOR, Parity, 4.8...",
+      data: window.DIGITAL_CHAPTER_4 || { topics: [], sets: {} },
+      windowOptions: [
+        { id: "all", code: "ทั้งหมด", short: "รวมทั้งบทที่ 4", full: "ทั้งหมด (4.1–4.8 & ท้ายบท)" },
+        { id: "t41", code: "4.1", short: "K-Map 2–3 ตัวแปร", full: "4.1 ผังคาร์นอ 2–3 ตัวแปร" },
+        { id: "t42", code: "4.2", short: "K-Map 4 ตัวแปร", full: "4.2 ผังคาร์นอ 4 ตัวแปร" },
+        { id: "t43", code: "4.3", short: "K-Map 5 ตัวแปร", full: "4.3 ผังคาร์นอ 5 ตัวแปร" },
+        { id: "t44", code: "4.4", short: "ลดทอนรูป POS", full: "4.4 การลดทอนให้อยู่ในรูป POS" },
+        { id: "t45", code: "4.5", short: "Don't-Care (X)", full: "4.5 เงื่อนไขกรณีไม่ทราบค่า (X)" },
+        { id: "t46", code: "4.6", short: "วงจร NAND / NOR", full: "4.6 วงจรเกต NAND และ NOR เท่านั้น" },
+        { id: "t47", code: "4.7", short: "Wired & AOI 2 ระดับ", full: "4.7 วงจร 2 ระดับแบบอื่นๆ" },
+        { id: "t48", code: "4.8", short: "XOR & พาริตี้", full: "4.8 ฟังก์ชัน XOR และวงจรพาริตี้" },
+        { id: "ex4", code: "ท้ายบท", short: "แบบฝึกหัด 4.1–4.10", full: "แบบฝึกหัดท้ายบท 4.1–4.10" }
+      ]
+    }
+  };
+
+  const selectedTopicsByChapter = {
+    ch3: CHAPTER_DEFS.ch3.data.topics.map((t) => t.id),
+    ch4: CHAPTER_DEFS.ch4.data.topics.map((t) => t.id)
+  };
 
   const state = {
-    activeTopicWindow: "all", // "all" | "t31" | ... | "ex3"
-    activeSet: "original",    // "original" | "practice"
-    selectedTopics: CHAPTER.topics.map((t) => t.id),
+    activeChapter: "ch3",     // "ch3" | "ch4"
+    activeTopicWindow: "all", // "all" | "t31".."ex3" | "t41".."ex4"
+    activeSet: "original",
+    selectedTopics: selectedTopicsByChapter.ch3,
     showNotes: true,
     showSims: true,
     showExamples: true,
@@ -29,8 +74,8 @@
     pageBreakTopics: false,
     showStudentBar: true,
     docTitle: "เอกสารประกอบการเรียน Digital Systems & Microprocessor",
-    docOrg: "อ้างอิงบทที่ 3 พีชคณิตบูลีนและลอจิกเกท • สไลด์สอนครั้งที่ 3",
-    docSub: "บทที่ 3: พีชคณิตบูลีนและลอจิกเกท (Boolean Algebra & Logic Gates)"
+    docOrg: CHAPTER_DEFS.ch3.docOrgDefault,
+    docSub: CHAPTER_DEFS.ch3.docSubDefault
   };
 
   let quickJumpOpen = false;
@@ -41,7 +86,7 @@
   const openInlineExamples = new Set();
   const openInlineProblems = new Set();
 
-  // Simulator interactive states
+  // Simulator interactive states (Chapter 3 + Chapter 4)
   const simState = {
     gateType: "AND",
     gateA: 1,
@@ -52,7 +97,15 @@
     mintermOutputs: [0, 1, 0, 0, 1, 1, 1, 1], // defaults to F = x + y'z
     ctrlBits: [0, 1, 0, 1], // Textbook Fig. 3.20
     ctrlX: 1,
-    parityBits: [1, 0, 0, 0, 0, 0, 1] // ASCII 'A'
+    parityBits: [1, 0, 0, 0, 0, 0, 1], // ASCII 'A'
+    // Chapter 4 K-Map Explorer
+    kmapVars: 4, // 3 | 4
+    kmapForm: "SOP", // "SOP" | "POS"
+    kmapCells3: [0, 0, 0, 1, 1, 0, 1, 1], // Ex 4.3: sum(3,4,6,7)
+    kmapCells4: [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0], // Ex 4.5: sum(0,1,2,4,5,6,8,9,12,13,14)
+    // Chapter 4 Parity Simulator
+    ch4ParityData: [0, 1, 1], // x, y, z
+    ch4ParityFlip: "none"     // "none" | "x" | "y" | "z" | "P"
   };
 
   // ---------- Helpers ----------
@@ -64,20 +117,34 @@
       .replace(/"/g, "&quot;");
   }
 
+  function getChapterDef() {
+    return CHAPTER_DEFS[state.activeChapter] || CHAPTER_DEFS.ch3;
+  }
+
+  function getChapterData() {
+    return getChapterDef().data;
+  }
+
+  function getWindowOptions() {
+    return getChapterDef().windowOptions;
+  }
+
   function getTopicById(id) {
-    return CHAPTER.topics.find((t) => t.id === id);
+    return getChapterData().topics.find((t) => t.id === id);
   }
 
   function getWindowOpt(id) {
-    return WINDOW_OPTIONS.find((w) => w.id === id) || WINDOW_OPTIONS[0];
+    const opts = getWindowOptions();
+    return opts.find((w) => w.id === id) || opts[0];
   }
 
   function getVisibleTopics() {
+    const ch = getChapterData();
     if (state.activeTopicWindow !== "all") {
       const t = getTopicById(state.activeTopicWindow);
       return t ? [t] : [];
     }
-    return CHAPTER.topics.filter((t) => state.selectedTopics.includes(t.id));
+    return ch.topics.filter((t) => state.selectedTopics.includes(t.id));
   }
 
   function buildWorkSpace(heightMm) {
@@ -85,14 +152,31 @@
     return `<div class="work-space-box" style="min-height:${heightMm}mm;" aria-label="พื้นที่ว่างสำหรับทดและแสดงวิธีทำ"><span class="work-space-label">พื้นที่ทดและแสดงวิธีทำ</span></div>`;
   }
 
-  // Hydrate URL query parameters
+  // Hydrate URL query parameters (?chapter=ch3|ch4&topic=...&preset=...&sub=...)
   function loadStateFromQuery() {
     const params = new URLSearchParams(window.location.search);
+    const reqChap = params.get("chapter");
     const reqTopic = params.get("topic");
-    if (reqTopic && WINDOW_OPTIONS.some((w) => w.id === reqTopic)) {
+
+    if (reqChap && CHAPTER_DEFS[reqChap]) {
+      state.activeChapter = reqChap;
+    } else if (reqTopic && (reqTopic.startsWith("t4") || reqTopic === "ex4")) {
+      state.activeChapter = "ch4";
+    }
+
+    const chDef = getChapterDef();
+    state.selectedTopics = selectedTopicsByChapter[state.activeChapter] || chDef.data.topics.map((t) => t.id);
+    state.docOrg = chDef.docOrgDefault;
+    state.docSub = chDef.docSubDefault;
+
+    if (reqTopic && chDef.windowOptions.some((w) => w.id === reqTopic)) {
       state.activeTopicWindow = reqTopic;
       quickJumpFilterTopic = reqTopic;
+    } else {
+      state.activeTopicWindow = "all";
+      quickJumpFilterTopic = "all";
     }
+
     state.activeSet = "original";
     const preset = params.get("preset");
     if (preset) applyPreset(preset, { skipRender: true });
@@ -101,13 +185,14 @@
 
   function syncUrlQuery(pushHistory = false) {
     const url = new URL(window.location.href);
+    url.searchParams.set("chapter", state.activeChapter);
     url.searchParams.set("topic", state.activeTopicWindow);
     url.searchParams.delete("set");
     const strUrl = url.toString();
     if (pushHistory) {
-      history.pushState({ topic: state.activeTopicWindow }, "", strUrl);
+      history.pushState({ chapter: state.activeChapter, topic: state.activeTopicWindow }, "", strUrl);
     } else {
-      history.replaceState({ topic: state.activeTopicWindow }, "", strUrl);
+      history.replaceState({ chapter: state.activeChapter, topic: state.activeTopicWindow }, "", strUrl);
     }
   }
 
@@ -430,6 +515,328 @@
     });
   }
 
+  // ---------- Chapter 4 Interactive Simulators (K-Map Explorer & Even-Parity) ----------
+  function implicantToGeom(im, n) {
+    const rowBits = n === 3 ? [im[0]] : [im[0], im[1]];
+    const colBits = n === 3 ? [im[1], im[2]] : [im[2], im[3]];
+    const rowMatch = (n === 3 ? [0, 1] : [0, 1, 3, 2])
+      .map((code, r) => {
+        if (n === 3) return rowBits[0] === null || rowBits[0] === code ? r : -1;
+        const b0 = (code >> 1) & 1;
+        const b1 = code & 1;
+        return (rowBits[0] === null || rowBits[0] === b0) && (rowBits[1] === null || rowBits[1] === b1) ? r : -1;
+      })
+      .filter((r) => r >= 0);
+
+    const colMatch = [0, 1, 3, 2]
+      .map((code, c) => {
+        const b0 = (code >> 1) & 1;
+        const b1 = code & 1;
+        return (colBits[0] === null || colBits[0] === b0) && (colBits[1] === null || colBits[1] === b1) ? c : -1;
+      })
+      .filter((c) => c >= 0);
+
+    const isWrapRows = rowMatch.length === 2 && rowMatch[0] === 0 && rowMatch[1] === 3;
+    const isWrapCols = colMatch.length === 2 && colMatch[0] === 0 && colMatch[1] === 3;
+
+    if (isWrapRows && isWrapCols) return { corners: true };
+    if (isWrapCols) return { r1: rowMatch[0], r2: rowMatch[rowMatch.length - 1], wrapCols: true };
+    if (isWrapRows) return { c1: colMatch[0], c2: colMatch[colMatch.length - 1], wrapRows: true };
+    return {
+      r1: rowMatch[0],
+      r2: rowMatch[rowMatch.length - 1],
+      c1: colMatch[0],
+      c2: colMatch[colMatch.length - 1]
+    };
+  }
+
+  function solveKmapQuine(n, cells, mode) {
+    const vars = n === 3 ? ["x", "y", "z"] : ["w", "x", "y", "z"];
+    const total = 1 << n;
+    const targetBit = mode === "POS" ? 0 : 1;
+    const onSet = [];
+    const dcSet = [];
+    for (let i = 0; i < total; i++) {
+      if (cells[i] === targetBit) onSet.push(i);
+      else if (cells[i] === "X") dcSet.push(i);
+    }
+    if (onSet.length === 0) {
+      return { expr: mode === "POS" ? "1" : "0", loops: [], onSet, dcSet };
+    }
+    if (onSet.length + dcSet.length === total) {
+      return {
+        expr: mode === "POS" ? "0" : "1",
+        loops: [{ r1: 0, c1: 0, r2: n === 3 ? 1 : 3, c2: 3, colorIdx: 0, label: mode === "POS" ? "0" : "1" }],
+        onSet,
+        dcSet
+      };
+    }
+
+    const allowed = new Set([...onSet, ...dcSet]);
+    const onMask = new Set(onSet);
+    const valid = [];
+
+    function genImplicants(idx, cur) {
+      if (idx === n) {
+        const covered = [];
+        for (let m = 0; m < total; m++) {
+          let ok = true;
+          for (let j = 0; j < n; j++) {
+            if (cur[j] !== null && ((m >> (n - 1 - j)) & 1) !== cur[j]) {
+              ok = false;
+              break;
+            }
+          }
+          if (ok) covered.push(m);
+        }
+        if (covered.length > 0 && covered.every((m) => allowed.has(m)) && covered.some((m) => onMask.has(m))) {
+          valid.push({ im: [...cur], covered: new Set(covered) });
+        }
+        return;
+      }
+      for (const v of [null, 0, 1]) {
+        cur.push(v);
+        genImplicants(idx + 1, cur);
+        cur.pop();
+      }
+    }
+    genImplicants(0, []);
+
+    const pis = valid.filter((a) => !valid.some((b) => b !== a && a.covered.size < b.covered.size && [...a.covered].every((m) => b.covered.has(m))));
+
+    // Greedy + exact branch-and-bound for minimal cover (n <= 4 has few PIs)
+    const uncovered = new Set(onSet);
+    const chosen = [];
+    // Essential PIs first
+    onSet.forEach((m) => {
+      const holders = pis.filter((p) => p.covered.has(m));
+      if (holders.length === 1 && !chosen.includes(holders[0])) {
+        chosen.push(holders[0]);
+        holders[0].covered.forEach((cm) => uncovered.delete(cm));
+      }
+    });
+    while (uncovered.size > 0) {
+      let bestPi = null;
+      let bestGain = -1;
+      pis.forEach((p) => {
+        if (chosen.includes(p)) return;
+        let gain = 0;
+        uncovered.forEach((m) => { if (p.covered.has(m)) gain += 1; });
+        if (gain > bestGain || (gain === bestGain && bestPi && p.covered.size > bestPi.covered.size)) {
+          bestGain = gain;
+          bestPi = p;
+        }
+      });
+      if (!bestPi || bestGain <= 0) break;
+      chosen.push(bestPi);
+      bestPi.covered.forEach((cm) => uncovered.delete(cm));
+    }
+
+    const fmtTerm = (im) => {
+      if (mode === "POS") {
+        const parts = [];
+        im.forEach((b, j) => {
+          if (b === 0) parts.push(vars[j]);
+          else if (b === 1) parts.push(`${vars[j]}'`);
+        });
+        return `(${parts.join("+")})`;
+      } else {
+        let s = "";
+        im.forEach((b, j) => {
+          if (b === 1) s += vars[j];
+          else if (b === 0) s += `${vars[j]}'`;
+        });
+        return s || "1";
+      }
+    };
+
+    const labels = chosen.map((p) => fmtTerm(p.im));
+    const expr = mode === "POS" ? labels.join("") : labels.join(" + ");
+    const loops = chosen.map((p, idx) => ({
+      ...implicantToGeom(p.im, n),
+      colorIdx: idx % 5,
+      inset: (idx % 3) * 2.5,
+      label: fmtTerm(p.im)
+    }));
+    return { expr, loops, onSet, dcSet };
+  }
+
+  function renderKmapExplorerSim(container) {
+    const n = simState.kmapVars;
+    const mode = simState.kmapForm;
+    const cells = n === 3 ? simState.kmapCells3 : simState.kmapCells4;
+    const rows = n === 3 ? 2 : 4;
+    const rowCodes = n === 3 ? [0, 1] : [0, 1, 3, 2];
+    const rowLabels = n === 3 ? ["0", "1"] : ["00", "01", "11", "10"];
+    const colCodes = [0, 1, 3, 2];
+    const colLabels = ["00", "01", "11", "10"];
+
+    const solved = solveKmapQuine(n, cells, mode);
+    const liveSvg = B.buildKmapGrid
+      ? B.buildKmapGrid({
+          vars: n,
+          rowLabel: n === 3 ? "x" : "wx",
+          colLabel: "yz",
+          title: `ผลลัพธ์ ${mode}: F = ${solved.expr}`,
+          values: cells,
+          zeroAsBlank: mode === "SOP",
+          showMinterms: true,
+          loops: solved.loops
+        })
+      : "";
+
+    const somList = [];
+    const pomList = [];
+    const dcList = [];
+    cells.forEach((v, i) => {
+      if (v === 1) somList.push(i);
+      else if (v === 0) pomList.push(i);
+      else dcList.push(i);
+    });
+
+    const tableRows = rowCodes
+      .map((rc, r) => {
+        const tds = colCodes
+          .map((cc) => {
+            const mt = (rc << 2) | cc;
+            const val = cells[mt];
+            const cls = val === 1 ? " val-1" : val === "X" ? " val-x" : "";
+            return `<td><button type="button" class="kmap-cell-btn${cls}" data-km-cell="${mt}"><span class="kmap-cell-mt">m${mt}</span>${val}</button></td>`;
+          })
+          .join("");
+        return `<tr><th>${rowLabels[r]}</th>${tds}</tr>`;
+      })
+      .join("");
+
+    container.innerHTML = `
+      <div class="sim-panel">
+        <div class="sim-header">
+          <div class="sim-title">🧩 สื่อจำลองโต้ตอบ 1: K-Map Interactive Explorer &amp; Auto-Loop Solver (${n} ตัวแปร • ${mode})</div>
+          <div class="sim-pills">
+            <button type="button" class="sim-pill${n === 3 ? " active" : ""}" data-km-vars="3">3 ตัวแปร</button>
+            <button type="button" class="sim-pill${n === 4 ? " active" : ""}" data-km-vars="4">4 ตัวแปร</button>
+            <button type="button" class="sim-pill${mode === "SOP" ? " active" : ""}" data-km-form="SOP">วน 1 (SOP)</button>
+            <button type="button" class="sim-pill${mode === "POS" ? " active" : ""}" data-km-form="POS">วน 0 (POS)</button>
+          </div>
+        </div>
+        <div class="sim-controls-bar">
+          <span style="font-size:12px;color:#475569;">คลิกช่องเพื่อสลับ <strong>0 → 1 → X (Don't-Care)</strong> หรือโหลดตัวอย่าง:</span>
+          <button type="button" class="sim-pill" data-km-preset="ex43">ตย. 4.3</button>
+          <button type="button" class="sim-pill" data-km-preset="ex45">ตย. 4.5</button>
+          <button type="button" class="sim-pill" data-km-preset="ex410">ตย. 4.10 (X)</button>
+          <button type="button" class="sim-pill" data-km-preset="q410">ข้อ 4.10 สไลด์</button>
+          <button type="button" class="sim-pill" data-km-preset="clear">ล้างค่าเป็น 0</button>
+        </div>
+        <div class="kmap-sim-wrap">
+          <div>
+            <table class="kmap-interactive-table">
+              <thead><tr><th>${n === 3 ? "x\\yz" : "wx\\yz"}</th>${colLabels.map((c) => `<th>${c}</th>`).join("")}</tr></thead>
+              <tbody>${tableRows}</tbody>
+            </table>
+          </div>
+          <div class="svg-inline">${liveSvg}</div>
+        </div>
+        <div class="sim-result-box">
+          <div><strong>สมการลดทอน (${mode}):</strong> F = <strong>${solved.expr}</strong></div>
+          <div><strong>ชุดดัชนี:</strong> Σm(${somList.join(", ") || "—"}) &nbsp;|&nbsp; ΠM(${pomList.join(", ") || "—"}${dcList.length ? `) &nbsp;|&nbsp; d(${dcList.join(", ")})` : ")"}</div>
+        </div>
+      </div>
+    `;
+
+    container.querySelectorAll("[data-km-vars]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        simState.kmapVars = Number(btn.dataset.kmVars);
+        renderKmapExplorerSim(container);
+      });
+    });
+    container.querySelectorAll("[data-km-form]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        simState.kmapForm = btn.dataset.kmForm;
+        renderKmapExplorerSim(container);
+      });
+    });
+    container.querySelectorAll("[data-km-cell]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.kmCell);
+        const cur = cells[idx];
+        cells[idx] = cur === 0 ? 1 : cur === 1 ? "X" : 0;
+        renderKmapExplorerSim(container);
+      });
+    });
+    container.querySelectorAll("[data-km-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = btn.dataset.kmPreset;
+        if (p === "ex43") {
+          simState.kmapVars = 3;
+          simState.kmapCells3 = [0, 0, 0, 1, 1, 0, 1, 1];
+        } else if (p === "ex45") {
+          simState.kmapVars = 4;
+          simState.kmapCells4 = [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0];
+        } else if (p === "ex410") {
+          simState.kmapVars = 4;
+          simState.kmapCells4 = ["X", 1, "X", 1, 0, "X", 0, 1, 0, 0, 0, 1, 0, 0, 0, 1];
+        } else if (p === "q410") {
+          simState.kmapVars = 4;
+          simState.kmapCells4 = [0, 1, 0, 1, 1, "X", 0, 1, 0, 0, 0, 1, "X", "X", "X", "X"];
+        } else if (p === "clear") {
+          if (simState.kmapVars === 3) simState.kmapCells3 = new Array(8).fill(0);
+          else simState.kmapCells4 = new Array(16).fill(0);
+        }
+        renderKmapExplorerSim(container);
+      });
+    });
+  }
+
+  function renderCh4ParitySim(container) {
+    const [x, y, z] = simState.ch4ParityData;
+    const P = x ^ y ^ z;
+    const flip = simState.ch4ParityFlip;
+    const rx = flip === "x" ? x ^ 1 : x;
+    const ry = flip === "y" ? y ^ 1 : y;
+    const rz = flip === "z" ? z ^ 1 : z;
+    const rP = flip === "P" ? P ^ 1 : P;
+    const C = rx ^ ry ^ rz ^ rP;
+
+    container.innerHTML = `
+      <div class="sim-panel">
+        <div class="sim-header">
+          <div class="sim-title">🛡️ สื่อจำลองโต้ตอบ 2: วงจรสร้างและตรวจสอบพาริตี้คู่ (Even-Parity • รูปที่ 4.37)</div>
+        </div>
+        <div class="two-col-tables">
+          <div class="sim-result-box">
+            <div><strong>ฝั่งส่ง (Generator):</strong> P = x ⊕ y ⊕ z</div>
+            <div class="sim-controls-bar" style="margin-top:6px;">
+              ${["x", "y", "z"].map((nm, i) => `<button type="button" class="bit-toggle-btn${simState.ch4ParityData[i] ? " is-one" : ""}" data-p4-bit="${i}">${nm} = ${simState.ch4ParityData[i]}</button>`).join("")}
+              <span class="sim-output-badge${P ? " is-one" : ""}">P = ${P}</span>
+            </div>
+            <div>เฟรมส่ง 4 บิต: <code>${x}${y}${z}${P}</code> (จำนวนเลข 1 = <strong>${x + y + z + P} ตัว (คู่)</strong>)</div>
+          </div>
+
+          <div class="sim-result-box">
+            <div><strong>จำลองบิตผิดพลาดในสายส่ง &amp; ฝั่งรับ (Checker):</strong></div>
+            <div class="sim-controls-bar" style="margin-top:6px;">
+              ${[["none", "ปกติ"], ["x", "กลับ x"], ["y", "กลับ y"], ["z", "กลับ z"], ["P", "กลับ P"]].map(([k, lbl]) => `<button type="button" class="sim-pill${flip === k ? " active" : ""}" data-p4-flip="${k}">${lbl}</button>`).join("")}
+            </div>
+            <div>รับได้: <code>${rx}${ry}${rz}${rP}</code> → <strong>C = x⊕y⊕z⊕P = <span style="color:${C ? "#dc2626" : "#059669"};">${C} (${C ? "พบข้อผิดพลาด!" : "ข้อมูลถูกต้อง"})</span></strong></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    container.querySelectorAll("[data-p4-bit]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        simState.ch4ParityData[Number(btn.dataset.p4Bit)] ^= 1;
+        renderCh4ParitySim(container);
+      });
+    });
+    container.querySelectorAll("[data-p4-flip]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        simState.ch4ParityFlip = btn.dataset.p4Flip;
+        renderCh4ParitySim(container);
+      });
+    });
+  }
+
   function hydrateSimulators(root) {
     if (!state.showSims) {
       root.querySelectorAll(".sim-block").forEach((el) => (el.style.display = "none"));
@@ -441,6 +848,8 @@
       else if (type === "timing-sim") renderTimingSim(el);
       else if (type === "minterm-builder") renderMintermBuilderSim(el);
       else if (type === "parity-ctrl") renderParityCtrlSim(el);
+      else if (type === "kmap-explorer") renderKmapExplorerSim(el);
+      else if (type === "ch4-parity") renderCh4ParitySim(el);
     });
   }
 
@@ -541,12 +950,13 @@
     const root = document.getElementById("worksheetRoot");
     if (!root) return;
 
+    const chDef = getChapterDef();
     const visibleTopics = getVisibleTopics();
-    const activeSetObj = CHAPTER.sets[state.activeSet] || CHAPTER.sets.original;
+    const activeSetObj = chDef.data.sets[state.activeSet] || chDef.data.sets.original;
     const winOpt = getWindowOpt(state.activeTopicWindow);
 
     const headerTag = state.activeTopicWindow === "all"
-      ? "รวมทั้งบทที่ 3"
+      ? `รวมทั้งบทที่ ${chDef.num}`
       : `หน้าต่างหัวข้อ: ${winOpt.code}`;
 
     const studentBarHtml = state.showStudentBar
@@ -579,7 +989,7 @@
           totalProblems += probs.length;
           const probsPart =
             state.showProblems && probs.length > 0
-              ? `<div class="section-block-title">${topic.isExerciseSection ? "โจทย์แบบฝึกหัดท้ายบทที่ 3" : `แบบฝึกหัดประจำหัวข้อ ${topic.code}`} (${activeSetObj.label})</div>${probs.map(renderProblemCard).join("")}`
+              ? `<div class="section-block-title">${topic.isExerciseSection ? chDef.exerciseTitle : `แบบฝึกหัดประจำหัวข้อ ${topic.code}`} (${activeSetObj.label})</div>${probs.map(renderProblemCard).join("")}`
               : "";
 
           return `
@@ -644,18 +1054,20 @@
 
   // ---------- Navigation Builders (Sidebar, Topbar, Checklist) ----------
   function buildTopicNavs() {
+    const chDef = getChapterDef();
+    const windowOptions = chDef.windowOptions;
     const sideList = document.getElementById("sidebarTopicList");
     const topSwitcher = document.getElementById("topTopicSwitcher");
     const qjTabs = document.getElementById("qjTopicTabs");
 
     if (sideList) {
-      sideList.innerHTML = WINDOW_OPTIONS.map((w) => `
+      sideList.innerHTML = windowOptions.map((w) => `
         <div class="sidebar-topic-row${w.id === state.activeTopicWindow ? " active" : ""}" data-win-id="${w.id}">
           <button type="button" class="sidebar-topic-btn" data-select-win="${w.id}">
             <span class="tp-code">${escapeHtml(w.code)}</span>
             <span class="tp-name">${escapeHtml(w.short)}</span>
           </button>
-          <a class="sidebar-popout-btn" href="?topic=${w.id}" target="_blank" rel="noopener" title="เปิด ${w.full} ในหน้าต่างใหม่">↗</a>
+          <a class="sidebar-popout-btn" href="?chapter=${state.activeChapter}&topic=${w.id}" target="_blank" rel="noopener" title="เปิด ${w.full} ในหน้าต่างใหม่">↗</a>
         </div>
       `).join("");
 
@@ -665,10 +1077,10 @@
     }
 
     if (topSwitcher) {
-      topSwitcher.innerHTML = WINDOW_OPTIONS.map((w) => `
+      topSwitcher.innerHTML = windowOptions.map((w) => `
         <div class="topic-pill-group${w.id === state.activeTopicWindow ? " active" : ""}" data-win-id="${w.id}">
           <button type="button" class="topic-tab" data-select-win="${w.id}">${escapeHtml(w.code === "ทั้งหมด" ? "รวมทั้งบท" : w.code + " " + w.short)}</button>
-          <a class="popout-link" href="?topic=${w.id}" target="_blank" rel="noopener" title="เปิด ${w.full} ในหน้าต่างใหม่">↗</a>
+          <a class="popout-link" href="?chapter=${state.activeChapter}&topic=${w.id}" target="_blank" rel="noopener" title="เปิด ${w.full} ในหน้าต่างใหม่">↗</a>
         </div>
       `).join("");
 
@@ -678,7 +1090,7 @@
     }
 
     if (qjTabs) {
-      qjTabs.innerHTML = WINDOW_OPTIONS.map((w) => `
+      qjTabs.innerHTML = windowOptions.map((w) => `
         <button type="button" class="qj-tp-tab${w.id === quickJumpFilterTopic ? " active" : ""}" data-qj-win="${w.id}">${escapeHtml(w.code)}</button>
       `).join("");
 
@@ -693,12 +1105,13 @@
   }
 
   function buildTopicChecklist() {
+    const chData = getChapterData();
     const list = document.getElementById("topicChecklist");
     const panel = document.getElementById("checklistPanel");
     if (!list) return;
     if (panel) panel.style.display = state.activeTopicWindow === "all" ? "flex" : "none";
 
-    list.innerHTML = CHAPTER.topics
+    list.innerHTML = chData.topics
       .map((t) => {
         const chk = state.selectedTopics.includes(t.id) ? "checked" : "";
         return `
@@ -713,20 +1126,42 @@
     list.querySelectorAll("input[type='checkbox']").forEach((inp) => {
       inp.addEventListener("change", () => {
         state.selectedTopics = Array.from(list.querySelectorAll("input:checked")).map((c) => c.value);
+        selectedTopicsByChapter[state.activeChapter] = [...state.selectedTopics];
         renderWorksheet();
       });
     });
   }
 
   function syncControlsUI() {
+    const chDef = getChapterDef();
+    document.body.setAttribute("data-chapter", state.activeChapter);
     document.body.setAttribute("data-topic", state.activeTopicWindow);
+    document.title = chDef.pageTitle;
+
+    document.querySelectorAll("[data-select-chapter]").forEach((el) => {
+      el.classList.toggle("active", el.dataset.selectChapter === state.activeChapter);
+    });
     document.querySelectorAll("[data-win-id]").forEach((el) => {
       el.classList.toggle("active", el.dataset.winId === state.activeTopicWindow);
     });
 
     const opt = getWindowOpt(state.activeTopicWindow);
     const brandSub = document.getElementById("brandSub");
-    if (brandSub) brandSub.textContent = `บทที่ 3 • ${opt.full}`;
+    if (brandSub) brandSub.textContent = `บทที่ ${chDef.num} • ${opt.full}`;
+
+    const sourceBadge = document.getElementById("sourceBadgeBox");
+    if (sourceBadge) sourceBadge.textContent = chDef.sourceBadge;
+
+    const fullLabel = document.getElementById("btnExportFullLabel");
+    if (fullLabel) fullLabel.textContent = `Export ทั้งบทที่ ${chDef.num} (PDF)`;
+
+    const qjSearch = document.getElementById("quickJumpSearch");
+    if (qjSearch) qjSearch.placeholder = chDef.searchPlaceholder;
+
+    const inpOrg = document.getElementById("inputDocOrg");
+    if (inpOrg) inpOrg.value = state.docOrg;
+    const inpSub = document.getElementById("inputDocSub");
+    if (inpSub) inpSub.value = state.docSub;
 
     const mapCheck = {
       optShowNotes: "showNotes",
@@ -761,18 +1196,46 @@
     if (quickSolText) quickSolText.textContent = state.showSolutions ? "ซ่อนเฉลย" : "เปิดดูเฉลย";
 
     const popoutLink = document.getElementById("quickJumpPopoutLink");
-    if (popoutLink) popoutLink.href = `?topic=${state.activeTopicWindow}`;
+    if (popoutLink) popoutLink.href = `?chapter=${state.activeChapter}&topic=${state.activeTopicWindow}`;
+  }
+
+  function switchChapter(chapId, { pushHistory = true, scrollToTop = true, targetTopic = "all" } = {}) {
+    if (!CHAPTER_DEFS[chapId]) return;
+    if (state.activeChapter === chapId && state.activeTopicWindow === targetTopic) return;
+    state.activeChapter = chapId;
+    const chDef = getChapterDef();
+    state.selectedTopics = selectedTopicsByChapter[chapId] || chDef.data.topics.map((t) => t.id);
+    state.docOrg = chDef.docOrgDefault;
+    const validWin = chDef.windowOptions.some((w) => w.id === targetTopic) ? targetTopic : "all";
+    state.activeTopicWindow = validWin;
+    quickJumpFilterTopic = validWin;
+    if (validWin !== "all") {
+      const t = getTopicById(validWin);
+      state.docSub = t ? `บทที่ ${chDef.num} — ${t.title}` : chDef.docSubDefault;
+    } else {
+      state.docSub = chDef.docSubDefault;
+    }
+    syncUrlQuery(pushHistory);
+    buildTopicNavs();
+    buildTopicChecklist();
+    syncControlsUI();
+    syncQuickJumpTabs();
+    renderWorksheet();
+    if (quickJumpOpen) renderQuickJumpList();
+    if (scrollToTop) window.scrollTo({ top: 0, behavior: "smooth" });
+    showToast(`สลับเป็น: ${chDef.shortName}`);
   }
 
   function switchTopicWindow(winId, { pushHistory = true, scrollToTop = true } = {}) {
-    if (!WINDOW_OPTIONS.some((w) => w.id === winId)) return;
+    const chDef = getChapterDef();
+    if (!chDef.windowOptions.some((w) => w.id === winId)) return;
     state.activeTopicWindow = winId;
     quickJumpFilterTopic = winId;
     if (winId !== "all") {
       const t = getTopicById(winId);
-      state.docSub = t ? `บทที่ 3 — ${t.title}` : state.docSub;
+      state.docSub = t ? `บทที่ ${chDef.num} — ${t.title}` : state.docSub;
     } else {
-      state.docSub = "บทที่ 3: พีชคณิตบูลีนและลอจิกเกท (Boolean Algebra & Logic Gates)";
+      state.docSub = chDef.docSubDefault;
     }
     const inpSub = document.getElementById("inputDocSub");
     if (inpSub) inpSub.value = state.docSub;
@@ -828,11 +1291,13 @@
   }
 
   function buildQuickJumpItems() {
-    const activeSetObj = CHAPTER.sets[state.activeSet] || CHAPTER.sets.original;
+    const chDef = getChapterDef();
+    const chData = chDef.data;
+    const activeSetObj = chData.sets[state.activeSet] || chData.sets.original;
     const topicsToIndex =
       quickJumpFilterTopic === "all"
-        ? CHAPTER.topics
-        : CHAPTER.topics.filter((t) => t.id === quickJumpFilterTopic);
+        ? chData.topics
+        : chData.topics.filter((t) => t.id === quickJumpFilterTopic);
 
     const items = [];
     topicsToIndex.forEach((topic) => {
@@ -881,7 +1346,7 @@
           anchorId: p.id,
           code: `ข้อ ${p.num}`,
           title: p.qjTitle || p.badge || `แบบฝึกหัดข้อ ${p.num}`,
-          sub: topic.isExerciseSection ? "แบบฝึกหัดท้ายบทที่ 3" : `โจทย์จากสไลด์ • หัวข้อ ${topic.code}`,
+          sub: topic.isExerciseSection ? chDef.exerciseSub : `โจทย์จากสไลด์ • หัวข้อ ${topic.code}`,
           group: topic.shortTitle,
           keywords: `${p.num} ${p.badge || ""} ${p.qjTitle || ""} ${p.keywords || ""} ${p.id}`
         });
@@ -956,7 +1421,7 @@
       anchorId.startsWith("slide-ex-");
     const isExample =
       kind === "example" ||
-      (!isProblem && anchorId.startsWith("ex") && anchorId !== "sec-ex3");
+      (!isProblem && !anchorId.startsWith("sec-") && anchorId.includes("ex"));
 
     // Ensure the section containing target is visible if user turned off notes/examples/problems
     if (isExample) {
@@ -1068,10 +1533,11 @@
       showToast("กรุณาเลือกอย่างน้อย 1 หัวข้อก่อน Export PDF", "error");
       return;
     }
+    const chDef = getChapterDef();
     const prevTitle = document.title;
     const opt = getWindowOpt(state.activeTopicWindow);
     const modeTag = state.showSolutions ? "เฉลยครู" : state.showProblems ? "ชุดนักเรียน" : "สรุปเนื้อหา";
-    document.title = `Digital_บทที่3_${opt.code}_${modeTag}`;
+    document.title = `Digital_บทที่${chDef.num}_${opt.code}_${modeTag}`;
 
     const restore = () => {
       document.title = prevTitle;
@@ -1083,6 +1549,7 @@
   }
 
   function exportFullChapterPdf() {
+    const chDef = getChapterDef();
     const prevWin = state.activeTopicWindow;
     const prevSelected = [...state.selectedTopics];
     const prevSub = state.docSub;
@@ -1091,9 +1558,9 @@
     const modeTag = state.showSolutions ? "เฉลยครู" : state.showProblems ? "ชุดนักเรียน" : "สรุปเนื้อหา";
 
     state.activeTopicWindow = "all";
-    state.selectedTopics = CHAPTER.topics.map((t) => t.id);
-    state.docSub = "บทที่ 3: พีชคณิตบูลีนและลอจิกเกท (ฉบับเต็มทุกหัวข้อ)";
-    document.title = `Digital_บทที่3_ฉบับเต็ม_${modeTag}`;
+    state.selectedTopics = chDef.data.topics.map((t) => t.id);
+    state.docSub = `${chDef.docSubDefault} (ฉบับเต็มทุกหัวข้อ)`;
+    document.title = `Digital_บทที่${chDef.num}_ฉบับเต็ม_${modeTag}`;
     renderWorksheet();
 
     let restored = false;
@@ -1122,10 +1589,17 @@
   function bindEvents() {
     window.addEventListener("popstate", () => {
       const params = new URLSearchParams(window.location.search);
+      const c = params.get("chapter");
       const t = params.get("topic") || "all";
-      if (WINDOW_OPTIONS.some((w) => w.id === t)) {
+      if (c && CHAPTER_DEFS[c] && c !== state.activeChapter) {
+        switchChapter(c, { pushHistory: false, scrollToTop: false, targetTopic: t });
+      } else if (getWindowOptions().some((w) => w.id === t)) {
         switchTopicWindow(t, { pushHistory: false, scrollToTop: false });
       }
+    });
+
+    document.querySelectorAll("[data-select-chapter]").forEach((btn) => {
+      btn.addEventListener("click", () => switchChapter(btn.dataset.selectChapter));
     });
 
     document.querySelectorAll(".preset-btn").forEach((btn) => {
@@ -1153,12 +1627,14 @@
     });
 
     document.getElementById("btnSelectAll")?.addEventListener("click", () => {
-      state.selectedTopics = CHAPTER.topics.map((t) => t.id);
+      state.selectedTopics = getChapterData().topics.map((t) => t.id);
+      selectedTopicsByChapter[state.activeChapter] = [...state.selectedTopics];
       buildTopicChecklist();
       renderWorksheet();
     });
     document.getElementById("btnSelectNone")?.addEventListener("click", () => {
       state.selectedTopics = [];
+      selectedTopicsByChapter[state.activeChapter] = [];
       buildTopicChecklist();
       renderWorksheet();
     });
@@ -1214,11 +1690,10 @@
 
   function init() {
     const initialSub = loadStateFromQuery();
+    const chDef = getChapterDef();
     if (state.activeTopicWindow !== "all") {
       const t = getTopicById(state.activeTopicWindow);
-      if (t) state.docSub = `บทที่ 3 — ${t.title}`;
-      const inpSub = document.getElementById("inputDocSub");
-      if (inpSub) inpSub.value = state.docSub;
+      if (t) state.docSub = `บทที่ ${chDef.num} — ${t.title}`;
     }
     buildTopicNavs();
     buildTopicChecklist();
